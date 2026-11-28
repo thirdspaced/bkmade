@@ -1,10 +1,10 @@
-// Fills wish-book/photos.json with live Amazon image links and tagged product links for every toy slot.
+// Fills wish-book/photos.json with live Amazon image links, tagged product links and current prices for every toy slot.
 // Run by .github/workflows/wish-book-photos.yml twice a day. Needs Node 20+. No packages to install.
 //
 // Reads   wish-book/asins.json   { "n101": { "name": "Tickle Me Elmo Giggle Max", "asin": "" }, ... }
 //         "asin" may be an ASIN (B0XXXXXXXX) or a full Amazon product link. Leave it "" to let the script
 //         search by name and take the first result. Check those, since a search can pick the wrong product.
-// Writes  wish-book/photos.json  { "updated": "...", "items": { "n101": { "img", "link", "title", "asin" } } }
+// Writes  wish-book/photos.json  { "updated": "...", "items": { "n101": { "img", "link", "title", "asin", "price", "was" } } }
 //
 // Secrets (GitHub repo settings, Secrets and variables, Actions):
 //   AMAZON_CREDENTIAL_ID, AMAZON_CREDENTIAL_SECRET   from Associates Central, Tools, Creators API
@@ -25,7 +25,7 @@ const TAG = process.env.AMAZON_PARTNER_TAG;
 const MARKET = process.env.AMAZON_MARKETPLACE || "www.amazon.com";
 const TOKEN_URL = process.env.AMAZON_TOKEN_URL || "https://api.amazon.com/auth/o2/token";
 const API = "https://creatorsapi.amazon/catalog/v1";
-const RESOURCES = ["images.primary.large", "images.primary.medium", "itemInfo.title"];
+const RESOURCES = ["images.primary.large", "images.primary.medium", "itemInfo.title", "offersV2.listings.price", "offersV2.listings.isBuyBoxWinner"];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -43,7 +43,17 @@ export function pick(item) {
   const link = item.detailPageURL || "";
   if (!/^https:\/\//.test(img) || !/^https:\/\//.test(link)) return null;
   const title = (item.itemInfo && item.itemInfo.title && item.itemInfo.title.displayValue) || "";
-  return { img, link, title, asin: item.asin || "" };
+  const out = { img, link, title, asin: item.asin || "" };
+  // Price from the featured (buy box) offer. "was" is the list price Amazon compares against, when there is one.
+  const ls = (item.offersV2 && item.offersV2.listings) || [];
+  const offer = ls.find((l) => l && l.isBuyBoxWinner) || ls[0];
+  const money = offer && offer.price && offer.price.money;
+  if (money && typeof money.amount === "number" && money.amount > 0 && (!money.currency || money.currency === "USD")) {
+    out.price = money.amount;
+    const basis = offer.price.savingBasis && offer.price.savingBasis.money;
+    if (basis && typeof basis.amount === "number" && basis.amount > money.amount) out.was = basis.amount;
+  }
+  return out;
 }
 
 async function token() {

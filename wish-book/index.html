@@ -279,7 +279,7 @@ var SECTIONS=[
 {id:"big",title:"The Big Ones",blurb:"The toys everybody is asking for this year. If it giggles, hatches, sings or lights up, it is on these two pages.",items:[
  {n:"Tickle Me Elmo Giggle Max",nw:1,p:29.99,was:39.99,at:"Amazon, Target",age:"18 mo. and up",d:"Big plush Elmo cracks up when you tickle him. Elmo turns 30 this year."},
  {n:"KPop Demon Hunters Rumi Singing Doll",nw:1,p:27,pl:"27.00 and up",at:"Walmart",d:"Rumi sings the hit song from the movie."},
- {n:"Hatchin' Yoshi",nw:1,p:39.49,was:51.99,at:"Amazon",d:"From The Super Mario Galaxy Movie. Lowest price seen so far."},
+ {n:"Hatchin' Yoshi",nw:1,p:39.49,was:51.99,at:"Amazon",d:"From The Super Mario Galaxy Movie. He hatches right out of his egg."},
  {n:"Pikachu Puppetronic",nw:1,p:47.99,was:79.99,at:"Amazon",d:"A Pikachu puppet you bring to life with your own hand."},
  {n:"Primal Hatch Megalodon Shark Egg",nw:1,p:34.99,was:49.99,at:"Amazon, Walmart",age:"5 and up",d:"Drop the egg in water, watch it change color and hatch a shark. Then do it again."},
  {n:"Bluey Light and Surprise Heeler House",nw:1,p:199.99,at:"Macy's",age:"3 and up",d:"Five stories of Heeler house with lights, sounds and surprises."},
@@ -417,7 +417,7 @@ function buildCover(f){
     var s=lay("snip",t[3],t[4],98,t[5],13+i*2,8+i), cut=el("div","cut"), well=el("div","well"); cut.style.clipPath=handcut(41+i*17); well.style.setProperty("--bg",t[6]);
     well.dataset.ph=t[0]; well.dataset.alt=t[1];
     if(PHOTOS[t[0]]) well.appendChild(photo(PHOTOS[t[0]],t[1])); else{well.classList.add("fpo"); well.appendChild(el("span","num","photo"))}
-    cut.appendChild(well); cut.appendChild(el("b",null,t[1])); cut.appendChild(el("i",null,t[2])); s.appendChild(cut);
+    cut.appendChild(well); cut.appendChild(el("b",null,t[1])); var pr=el("i",null,t[2]); pr.dataset.pr=t[0]; cut.appendChild(pr); s.appendChild(cut);
     if(i===0) s.insertAdjacentHTML("beforeend",'<svg class="ring" viewBox="0 0 330 150" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 34 C120 2 262 6 302 58 C334 104 250 142 150 140 C60 138 6 112 22 66 C36 30 120 14 196 22"/></svg>');
   });
   var o=el("div","open"); o.innerHTML='<button type="button" id="openBtn">Open the book</button>'; c.appendChild(o);
@@ -438,6 +438,14 @@ function buildIntro(f){
   w.appendChild(a); w.appendChild(b); w.appendChild(c); w.appendChild(d); w.appendChild(e);
   pg.appendChild(w); f.appendChild(pg);
 }
+function writeCopy(it){ // the printed copy block for one toy. Called again when Amazon prices arrive.
+  var cc=it._cc, well=it._well, old=well.querySelector(".flag"); if(old) old.remove(); cc.textContent="";
+  if(it.was) well.insertBefore(el("span","flag","Sale"),well.children[1]||null);
+  cc.appendChild(el("b",null,(it.nw?"New! ":"")+it.n+". "));
+  cc.appendChild(document.createTextNode(it.d+(it.age?" Ages "+it.age+".":"")+(it.amz?" At Amazon.":" Spotted at "+it.at+".")));
+  if(it.was) cc.appendChild(el("span","sv","Sale! Save $"+cents(it.was-it.p).replace(/\.00$/,"")+". Reg. "+cents(it.was)+"."));
+  var pl=el("div","pl"); pl.appendChild(el("span",null,"WB "+it.no+" A")); pl.appendChild(el("i")); pl.appendChild(el("span",null,it.pl||cents(it.p))); cc.appendChild(pl);
+}
 function catalogPage(sec,items,tpl,first,fig0){
   return function(f,pno){
     var pg=el("div","pg"), g=el("div","grid");
@@ -449,16 +457,12 @@ function catalogPage(sec,items,tpl,first,fig0){
       var head=null; if(first&&i===0){head=el("h2","sect",sec.title); head.appendChild(el("small",null,sec.blurb)); if(!(cw>=4&&rh<5)){p.appendChild(head); head=null}}
       var fig=("0"+(fig0+i+1)).slice(-2), well=el("div","well"); well.dataset.ph=it.id; well.dataset.alt=it.n;
       well.appendChild(el("span","fig",fig));
-      if(it.was) well.appendChild(el("span","flag","Sale"));
       if(PHOTOS[it.no]){var im=el("img"); im.src=PHOTOS[it.no]; im.alt=it.n; im.draggable=false; well.appendChild(im);}
       else{well.classList.add("fpo"); well.appendChild(el("span","num",fig)); well.appendChild(el("em",null,"photo "+it.no));}
       p.appendChild(well);
       var c=el("div","copy"); if(head){head.style.marginBottom="8px"; c.appendChild(head); c.style.alignSelf="stretch"; c.style.display="flex"; c.style.flexDirection="column"; var sp=el("div"); sp.style.flex="1"; var inner=el("div"); c.appendChild(sp); c.appendChild(inner); c._in=inner}
       var cc=c._in||c;
-      cc.appendChild(el("b",null,(it.nw?"New! ":"")+it.n+". "));
-      cc.appendChild(document.createTextNode(it.d+(it.age?" Ages "+it.age+".":"")+" Spotted at "+it.at+"."));
-      if(it.was) cc.appendChild(el("span","sv","Sale! Save $"+cents(it.was-it.p).replace(/\.00$/,"")+". Reg. "+cents(it.was)+"."));
-      var pl=el("div","pl"); pl.appendChild(el("span",null,"WB "+it.no+" A")); pl.appendChild(el("i")); pl.appendChild(el("span",null,it.pl||cents(it.p))); cc.appendChild(pl);
+      it._cc=cc; it._well=well; writeCopy(it);
       p.appendChild(c); g.appendChild(p);
     });
     pg.appendChild(g); f.appendChild(pg);
@@ -817,12 +821,22 @@ if(window.claude&&typeof window.claude.use==="function"){
 // Self-hosted copy: an optional photos.json beside this page maps a photo slot to a live image and a product link,
 // e.g. {"updated":"2026-11-27T05:00:00Z","items":{"n101":{"img":"https://...","link":"https://..."}}}. tools/amazon-photos.mjs writes it. Slots are n101 to n149, plus c1 (NeeDoh) and c5 (Jellycat) on the cover.
 fetch("photos.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(f){
-  if(!f) return; var m=f.items||f, live=false;
-  if(f.updated&&Date.now()-Date.parse(f.updated)>24*3600*1000) return; // Amazon image links may be kept for a day at most
-  for(var k in m){var v=m[k]; if(!v) continue;
+  if(!f) return; var m=f.items||f, live=false, priced=false;
+  if(f.updated&&Date.now()-Date.parse(f.updated)>24*3600*1000) return; // Amazon image links and prices may be kept for a day at most
+  for(var k in m){var v=m[k]; if(!v) continue; var it=ITEMS[k];
     if(typeof v.img==="string"&&/^https:\/\//.test(v.img)){setPhoto(k,v.img); live=true}
-    if(typeof v.link==="string"&&/^https:\/\//.test(v.link)&&ITEMS[k]){ITEMS[k].link=v.link; live=true}}
-  if(live){var d=el("p",null,"As an Amazon Associate I earn from qualifying purchases. Certain content that appears on this site comes from Amazon. This content is provided 'as is' and is subject to change or removal at any time."); var bc=document.querySelector(".backc"); if(bc) bc.insertBefore(d,$("resetBtn"));
+    if(typeof v.link==="string"&&/^https:\/\//.test(v.link)&&it){it.link=v.link; live=true}
+    if(typeof v.price==="number"&&v.price>0){ priced=true;
+      [].forEach.call(document.querySelectorAll("[data-pr]"),function(e){if(e.dataset.pr===k) e.textContent=cents(v.price)});
+      if(it){it.p=v.price; delete it.pl; it.was=(typeof v.was==="number"&&v.was>v.price)?v.was:undefined; it.at="Amazon"; it.amz=1; writeCopy(it)} }
+  }
+  if(priced&&f.updated){
+    var when=new Date(f.updated).toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
+    var line="Amazon prices as of "+when+". Product prices and availability are accurate as of that date and time and are subject to change.";
+    [].forEach.call(document.querySelectorAll(".foot"),function(e){e.textContent=line});
+    var fine0=document.querySelector(".order .fine"); if(fine0) fine0.textContent="Tap a line to shop for that toy. "+line;
+  }
+  if(live||priced){var d=el("p",null,"As an Amazon Associate I earn from qualifying purchases. Certain content that appears on this site comes from Amazon. This content is provided 'as is' and is subject to change or removal at any time."); var bc=document.querySelector(".backc"); if(bc) bc.insertBefore(d,$("resetBtn"));
     var fine=document.querySelector(".order .fine"); if(fine) fine.textContent+=" As an Amazon Associate I earn from qualifying purchases.";}
   renderOrder();
 }).catch(function(){});
