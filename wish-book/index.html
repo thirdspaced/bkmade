@@ -222,12 +222,22 @@ td.was{color:var(--sale);white-space:nowrap}
 .sum{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;font-size:14px;font-stretch:80%}
 .sum output{font-weight:250;font-stretch:100%;font-size:26px;letter-spacing:-.5px}
 .fine{font-size:9.5px;font-stretch:80%;line-height:1.2;margin:0;color:#2b3345}
-#copyout{width:100%;height:70px;font-family:var(--ui);font-size:11px;display:none}
 .backc{position:absolute;inset:0;background:var(--cranberry);color:#F6ECD2;padding:46px 40px;display:flex;flex-direction:column;gap:14px;justify-content:flex-end;-webkit-user-select:text;user-select:text}
 .backc .key{position:absolute;inset:14px;border:1.5px solid #F6ECD2;pointer-events:none}
 .backc h2{font-family:var(--serif);font-style:italic;font-weight:700;font-size:60px;line-height:.9;margin:0 0 auto}
 .backc p{margin:0;font-size:12.5px;font-stretch:82%;line-height:1.3;max-width:50ch}
 .backc button{align-self:flex-start;background:transparent;border:1.5px solid #F6ECD2;color:#F6ECD2;font-weight:800;font-stretch:80%;font-size:12px;text-transform:uppercase;letter-spacing:.8px;padding:10px 12px;position:relative;z-index:2}
+
+/* Send to Grownups slip */
+#slip{position:fixed;inset:0;z-index:80;background:rgba(20,33,58,.6);display:grid;place-items:center;padding:14px;-webkit-user-select:text;user-select:text}
+#slip[hidden]{display:none}
+.slipin{background:var(--paper);color:var(--ink);border:2px dashed var(--ink);width:100%;max-width:540px;max-height:100%;display:flex;flex-direction:column;gap:9px;padding:16px 16px 14px;font-family:var(--copy)}
+.slipin h2{font-weight:250;font-size:30px;line-height:1;letter-spacing:-.5px;margin:0}
+.slipin p{margin:0;font-size:14px;font-stretch:84%;font-weight:500;line-height:1.3}
+#slipTxt{flex:1;min-height:230px;width:100%;resize:none;border:1.5px solid var(--ink);background:#FBF9F1;color:var(--ink);font-family:var(--copy);font-stretch:88%;font-size:13.5px;line-height:1.38;padding:9px 10px;-webkit-user-select:text;user-select:text}
+.sliprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sliprow span{flex:1 1 120px;font-size:13px;font-stretch:84%;font-weight:700;color:#1E7A4D}
+.sliprow .ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:8.5px 11px}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}
@@ -531,9 +541,8 @@ function buildOrder(f,pno){
    '<div class="fields"><label for="kidname">Ordered by<input id="kidname" type="text" maxlength="24" autocomplete="off" placeholder="your name"></label><label for="dear">Send this list to<input id="dear" type="text" maxlength="20" autocomplete="off"></label></div>'+
    '<div class="tablewrap"><table><colgroup><col style="width:9%"><col style="width:19%"><col><col style="width:13%"><col style="width:19%"></colgroup><thead><tr><th>Pg.</th><th>Item no.</th><th>Description</th><th>Reg.</th><th>Price</th></tr></thead><tbody id="rows"></tbody></table></div>'+
    '<div class="find" id="find"><span id="findTxt">Nothing marked yet. Flip back and circle the toys you love. They show up here.</span></div>'+
-   '<div class="sum"><span id="sumTxt">Merchandise total</span><output id="total">$0</output><button type="button" class="obtn" id="copyBtn">Copy the list</button></div>'+
-   '<textarea id="copyout" readonly aria-label="Wish list text to copy"></textarea>'+
-   '<p class="fine" id="copied" role="status">Tap a line to shop for that toy. Prices spotted Nov. 26, 2026. Check the store before you buy.</p>';
+   '<div class="sum"><span id="sumTxt">Merchandise total</span><output id="total">$0</output><button type="button" class="obtn" id="copyBtn">Send to Grownups</button></div>'+
+   '<p class="fine" id="copied" role="status">Tap a line to shop for that toy, or tap Send to Grownups for a list you can email or text. Prices spotted Nov. 26, 2026.</p>';
   f.appendChild(o);
 }
 function buildBack(f){
@@ -748,15 +757,36 @@ function renderOrder(){
   $("total").textContent="$"+Math.round(total);
   $("copyBtn").style.visibility=ids.length?"visible":"hidden";
 }
-function listText(){
-  var out=["Dear "+(S.dear||"Nana")+",","",(S.name?S.name+"'s":"My")+" wish list from The Big Wish Book 2026:",""];
-  marked().forEach(function(id,i){var it=ITEMS[id]; out.push((i+1)+". "+it.n+", $"+(it.pl||cents(it.p))+(it.was?" (reg. $"+cents(it.was)+")":"")+", spotted at "+it.at); out.push("   "+shopLinks(it.n,it.link)[0][1])});
-  return out.join("\n");
+function priceText(it){return it.pl?it.pl.replace(/(\d)/,"$$$1"):"$"+cents(it.p)}
+var LIST_NOTE="Prices spotted Nov. 26, 2026. Check the store before you buy.";
+function listText(){ // the block a grown-up pastes into an email or a text
+  var ids=marked(), total=0, L=[(S.name?S.name+"'s":"My")+" Wish List","From The Big Wish Book 2026"+(S.dear?", for "+S.dear:"")+".",""];
+  ids.forEach(function(id,i){var it=ITEMS[id]; total+=it.p;
+    L.push((i+1)+". "+it.n);
+    L.push("   "+priceText(it)+(it.was?" (reg. $"+cents(it.was)+")":"")+"  |  item WB "+it.no+", page "+it.page);
+    shopLinks(it.n,it.link).forEach(function(l){L.push("   "+l[0]+": "+l[1])});
+    L.push("")});
+  L.push(ids.length+(ids.length===1?" wish":" wishes")+", about $"+Math.round(total)+" in all.");
+  L.push(LIST_NOTE);
+  return L.join("\n");
 }
-$("copyBtn").addEventListener("click",function(){
-  var t=listText(), ok=function(){$("copied").textContent="Copied. Paste it into a text or an email."}, fail=function(){var o=$("copyout"); o.style.display="block"; o.value=t; o.focus(); o.select(); $("copied").textContent="Select the text above and copy it."};
-  try{navigator.clipboard.writeText(t).then(ok,fail)}catch(e){fail()}
-});
+(function(){
+  var slip=el("div"); slip.id="slip"; slip.hidden=true; slip.setAttribute("role","dialog"); slip.setAttribute("aria-modal","true"); slip.setAttribute("aria-labelledby","slipT");
+  slip.innerHTML='<div class="slipin"><h2 id="slipT">Send to Grownups</h2><p>Copy this list, then paste it into an email or a text to yourself. Every toy has its price and a link for each store.</p>'+
+    '<textarea id="slipTxt" readonly aria-label="Wish list to copy"></textarea><div class="sliprow"><button type="button" class="obtn" id="slipCopy">Copy the whole list</button><span id="slipMsg" role="status"></span><button type="button" class="obtn ghost" id="slipClose">Close</button></div></div>';
+  document.body.appendChild(slip);
+  var txt=$("slipTxt"), back=null;
+  function open(){back=document.activeElement; txt.value=listText(); $("slipMsg").textContent=""; slip.hidden=false; txt.scrollTop=0; $("slipCopy").focus()}
+  function close(){slip.hidden=true; if(back&&back.focus) back.focus()}
+  function fallback(){txt.focus(); txt.select(); try{txt.setSelectionRange(0,txt.value.length)}catch(e){} var ok=false; try{ok=document.execCommand("copy")}catch(e){} $("slipMsg").textContent=ok?"Copied. Now paste it into an email or a text.":"The list is selected. Press and hold it, then tap Copy."}
+  $("copyBtn").addEventListener("click",open);
+  $("slipClose").addEventListener("click",close);
+  slip.addEventListener("click",function(e){if(e.target===slip) close()});
+  slip.addEventListener("keydown",function(e){e.stopPropagation(); if(e.key==="Escape") close()});
+  $("slipCopy").addEventListener("click",function(){
+    try{navigator.clipboard.writeText(txt.value).then(function(){$("slipMsg").textContent="Copied. Now paste it into an email or a text."},fallback)}catch(e){fallback()}
+  });
+})();
 var kn=$("kidname"), dr=$("dear"); kn.value=S.name||""; dr.value=S.dear||"Nana";
 kn.addEventListener("input",function(){S.name=kn.value.trim(); save()}); dr.addEventListener("input",function(){S.dear=dr.value.trim(); save()});
 var armed=false; $("resetBtn").addEventListener("click",function(){
@@ -834,10 +864,10 @@ fetch("photos.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():nu
     var when=new Date(f.updated).toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
     var line="Amazon prices as of "+when+". Product prices and availability are accurate as of that date and time and are subject to change.";
     [].forEach.call(document.querySelectorAll(".foot"),function(e){e.textContent=line});
-    var fine0=document.querySelector(".order .fine"); if(fine0) fine0.textContent="Tap a line to shop for that toy. "+line;
+    var fine0=document.querySelector(".order .fine"); if(fine0) fine0.textContent="Tap a line to shop for that toy, or tap Send to Grownups for a list you can email or text. "+line; LIST_NOTE=line;
   }
   if(live||priced){var d=el("p",null,"As an Amazon Associate I earn from qualifying purchases. Certain content that appears on this site comes from Amazon. This content is provided 'as is' and is subject to change or removal at any time."); var bc=document.querySelector(".backc"); if(bc) bc.insertBefore(d,$("resetBtn"));
-    var fine=document.querySelector(".order .fine"); if(fine) fine.textContent+=" As an Amazon Associate I earn from qualifying purchases.";}
+    var fine=document.querySelector(".order .fine"); if(fine) fine.textContent+=" As an Amazon Associate I earn from qualifying purchases."; LIST_NOTE+=" As an Amazon Associate I earn from qualifying purchases.";}
   renderOrder();
 }).catch(function(){});
 
