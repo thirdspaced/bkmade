@@ -282,9 +282,11 @@ td.was{color:var(--sale);white-space:nowrap}
 "use strict";
 var PW=600, PH=780, RES=1.5, FLIP=1000;
 /* ---------- catalog data: prices spotted Nov 26, 2026 ---------- */
-// PHOTOS maps an item number to an image file published beside this page, e.g. {101:"img/101.jpg"}.
+// PHOTOS maps a photo slot to an image file published beside this page, e.g. {n101:"img/toys/n101.jpg"}.
+// Each one is the toy maker's own product photo, saved from that brand's website. Slots left out keep the numbered box.
 // Photos with a white background sit on the panel color like a catalog cutout.
 var PHOTOS={};
+"c1 c5 n101 n102 n103 n104 n105 n106 n107 n108 n109 n110 n112 n114 n115 n116 n117 n119 n120 n121 n122 n123 n124 n126 n128 n129 n130 n131 n132 n133 n134 n135 n136 n137 n138 n139 n141 n143 n145 n146 n147 n148 n149".split(" ").forEach(function(k){PHOTOS[k]="img/toys/"+k+".jpg"});
 var SECTIONS=[
 {id:"big",title:"The Big Ones",blurb:"The toys everybody is asking for this year. If it giggles, hatches, sings or lights up, it is on these two pages.",items:[
  {n:"Tickle Me Elmo Giggle Max",nw:1,p:29.99,was:39.99,at:"Amazon, Target",age:"18 mo. and up",d:"Big plush Elmo cracks up when you tickle him. Elmo turns 30 this year."},
@@ -467,8 +469,9 @@ function catalogPage(sec,items,tpl,first,fig0){
       var head=null; if(first&&i===0){head=el("h2","sect",sec.title); head.appendChild(el("small",null,sec.blurb)); if(!(cw>=4&&rh<5)){p.appendChild(head); head=null}}
       var fig=("0"+(fig0+i+1)).slice(-2), well=el("div","well"); well.dataset.ph=it.id; well.dataset.alt=it.n;
       well.appendChild(el("span","fig",fig));
-      if(PHOTOS[it.no]){var im=el("img"); im.src=PHOTOS[it.no]; im.alt=it.n; im.draggable=false; well.appendChild(im);}
-      else{well.classList.add("fpo"); well.appendChild(el("span","num",fig)); well.appendChild(el("em",null,"photo "+it.no));}
+      var fpo=function(){well.classList.add("fpo"); well.appendChild(el("span","num",fig)); well.appendChild(el("em",null,"photo "+it.no))};
+      if(PHOTOS[it.id]){var im=el("img"); im.alt=it.n; im.draggable=false; im.addEventListener("error",function(){im.remove(); fpo()}); im.src=PHOTOS[it.id]; well.appendChild(im);}
+      else fpo();
       p.appendChild(well);
       var c=el("div","copy"); if(head){head.style.marginBottom="8px"; c.appendChild(head); c.style.alignSelf="stretch"; c.style.display="flex"; c.style.flexDirection="column"; var sp=el("div"); sp.style.flex="1"; var inner=el("div"); c.appendChild(sp); c.appendChild(inner); c._in=inner}
       var cc=c._in||c;
@@ -548,7 +551,7 @@ function buildOrder(f,pno){
 function buildBack(f){
   var b=el("div","backc");
   b.innerHTML='<div class="key"></div><h2>Wish books are for circling.</h2>'+
-   '<p>For grown-ups: every price and sale in this book was spotted on November 26, 2026. They change fast this week, so check the store before you buy. Store buttons on the order form open a search for that toy at Amazon, Target or Walmart.</p>'+
+   '<p>For grown-ups: every price and sale in this book was spotted on November 26, 2026. They change fast this week, so check the store before you buy. Store buttons on the order form open a search for that toy at Amazon, Target or Walmart. Toy photos come from each toy maker\'s own website.</p>'+
    '<p>Crayon marks are saved on this iPad only.</p><button type="button" id="resetBtn">Erase every page and start over</button>';
   f.appendChild(b);
 }
