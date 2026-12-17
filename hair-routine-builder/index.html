@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abbey Yung routine builder</title>
+<meta name="description" content="An unofficial quiz that builds a hair wash week from Abbey Yung's updated 12-step routine, with a calendar to screenshot and links for every product.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Caveat:wght@700&family=Fredoka:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* Plan: bright Y2K sticker desktop in the Talk to Robots palette. Chunky outlined windows with one hard shadow each
+   (windows and main buttons only), pixel type on title bars, product photos carry the visual weight. Single theme by choice. */
+:root{
+  --cyan:#35BAEA; --purple:#9F00F7; --magenta:#FF00E1; --lime:#B8F418; --ink:#0F0000;
+  --desk:#D9F2FC; --paper:#FFFDF7; --chrome:#EFE7F8; --muted:#5B4A5E;
+  --pop:"Fredoka",system-ui,sans-serif; --cond:"Archivo Narrow","Arial Narrow",sans-serif;
+  --serif:"Instrument Serif",Georgia,serif; --hand:"Caveat","Comic Sans MS",cursive; --pix:"VT323",ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 17px/1.45 var(--pop)}
+a{color:var(--purple)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 56px}
+.win{background:var(--paper);border:2.5px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.bar{display:flex;align-items:center;background:var(--ink);color:var(--lime);font:400 20px/1 var(--pix);padding:7px 10px;letter-spacing:.5px}
+.bar i{margin-left:auto;display:flex;gap:5px}.bar i b{width:13px;height:13px;border:2px solid var(--lime);display:block}
+.pad{padding:20px}
+.btn{display:inline-block;background:var(--magenta);border:2.5px solid var(--ink);border-radius:999px;padding:10px 20px;font-weight:600;box-shadow:3px 3px 0 var(--ink);text-decoration:none;color:var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.alt{background:var(--lime)}.btn.ghost{background:var(--paper)}.btn.sm{padding:6px 14px;font-size:15px}
+.btn:disabled{opacity:.4;cursor:default}
+.hand{font:700 28px/1 var(--hand);color:var(--purple);display:block}
+.mark{background:var(--lime);padding:0 .15em}
+h2{font:700 clamp(28px,5vw,40px)/1.05 var(--pop);margin:0 0 6px;text-wrap:balance}
+h3{font:600 20px/1.2 var(--pop);margin:0}
+.muted{color:var(--muted)}.small{font-size:14.5px}
+.lab{font:700 15px/1 var(--cond);text-transform:uppercase;letter-spacing:.8px;margin:0}
+.shot{display:inline-flex;align-items:center;justify-content:center;flex:none;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:3px}
+.shot img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.shot svg{height:100%;fill:var(--cyan);stroke:var(--ink);stroke-width:2.5}
+.shot.lg{width:96px;height:120px;padding:6px}.shot.sm{width:46px;height:58px}.shot.xs{width:30px;height:38px;border-width:1.5px;border-radius:6px;padding:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0}
+nav .logo{font:400 24px/1 var(--pix);margin-right:auto;background:var(--ink);color:var(--lime);padding:6px 10px;border-radius:6px}
+nav a{font:700 16px/1 var(--cond);text-transform:uppercase;letter-spacing:.6px;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:8px 11px}
+nav a[aria-current="page"]{background:var(--cyan)}
+</style>
+<nav aria-label="Sections">
+  <span class="logo">ROUTINE.EXE</span>
+  <a href="#start" data-nav="start">Start</a>
+  <a href="#quiz" data-nav="quiz">Quiz</a>
+  <a href="#routine" data-nav="routine">My routine</a>
+  <a href="#steps" data-nav="steps">The 12 steps</a>
+  <a href="#about" data-nav="about">About</a>
+  <a href="../">AIM planet</a>
+</nav>
+
+<section id="v-start">
+<style>
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start;margin-bottom:24px}
+.stack{margin:0;line-height:.92}
+.stack span{display:inline-block}
+.stack .a{font:700 clamp(30px,5vw,46px)/1 var(--hand);color:var(--purple);transform:rotate(-3deg)}
+.stack .b{font:700 clamp(54px,11vw,112px)/.88 var(--pop);display:block;letter-spacing:-2px;animation:land .5s cubic-bezier(.2,1.5,.4,1) backwards}
+.stack .c{font:italic 400 clamp(30px,5.4vw,54px)/1 var(--serif)}
+.stack .d{font:700 clamp(30px,5.6vw,56px)/1 var(--cond);text-transform:uppercase;background:var(--magenta);padding:2px 10px;border:2.5px solid var(--ink);transform:rotate(-1.5deg);margin-top:8px}
+@keyframes land{from{transform:translateY(14px) rotate(-5deg) scale(.85)}}
+.hero p{max-width:50ch}
+.paths{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.fine{font-size:14px;max-width:58ch;margin:18px 0 0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chip{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:6px 13px;font-weight:500;font-size:15.5px}
+.chip[aria-pressed="true"]{background:var(--lime)}
+.chip.money[aria-pressed="true"]{background:var(--cyan)}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.preset{text-align:left;background:var(--chrome);border:2px solid var(--ink);border-radius:8px;padding:10px 12px;line-height:1.25}
+.preset b{font:400 22px/1 var(--pix);color:var(--purple);display:block}
+.preset:hover,.preset:focus-visible{background:var(--lime)}
+select{font:inherit;border:2px solid var(--ink);border-radius:6px;padding:6px 8px;background:var(--paper);color:var(--ink)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.presets{grid-template-columns:repeat(2,1fr)}}
+</style>
+<div class="hero">
+  <div>
+    <h1 class="stack" aria-label="Pick your Abbey Yung routine without the 32-minute rewatch">
+      <span class="a">pick your</span>
+      <span class="b">ROUTINE</span>
+      <span class="c">without the</span><br>
+      <span class="d">32-minute rewatch</span>
+    </h1>
+    <p>Abbey Yung's updated routine has 12 steps and about 90 products. Only 3 steps are required. Answer 12 questions and get a shopping list plus a wash calendar you can screenshot.</p>
+    <div class="paths">
+      <a class="btn" href="#quiz">Take the quiz</a>
+      <a class="btn ghost" href="#steps">See the 12 steps</a>
+    </div>
+    <p class="fine">Unofficial. Built from Abbey Yung's updated routine video and guide slides, with no connection to her or to any brand. Prices are estimates.</p>
+  </div>
+  <div class="win">
+    <div class="bar">quick_build<i aria-hidden="true"><b></b><b></b></i></div>
+    <div class="pad">
+      <span class="hand">short on time</span>
+      <h3 style="margin:2px 0 12px">Pick a budget and your hair issues</h3>
+      <p class="lab">Budget for the kit</p>
+      <div class="chips" id="qBudget"></div>
+      <p class="lab">Hair issues (pick any)</p>
+      <div class="chips" id="qIssues"></div>
+      <p style="margin:0 0 14px"><label class="lab" for="quickStart">Day 1 lands on </label>
+        <select id="quickStart"></select></p>
+      <button class="btn alt" id="quickGo">Build my routine</button>
+    </div>
+  </div>
+</div>
+<div class="win">
+  <div class="bar">presets<i aria-hidden="true"><b></b><b></b></i></div>
+  <div class="pad">
+    <h3>Eight ready-made routines. Tap one to open it.</h3>
+    <div class="presets" id="presets"></div>
+  </div>
+</div>
+</section>
+
+<section id="v-quiz" hidden>
+<style>
+.qwin{max-width:720px;margin:10px auto 0}
+.prog{height:14px;background:var(--chrome);border-bottom:2.5px solid var(--ink)}
+.prog div{height:100%;background:var(--purple)}
+.qn{font:400 22px/1 var(--pix);color:var(--purple);display:block}
+.qsub{margin:2px 0 14px;color:var(--muted)}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:2.5px solid var(--ink);border-radius:10px;padding:12px 16px}
+.opt b{font-weight:600;font-size:18px;display:block}
+.opt span{color:var(--muted);font-size:15px}
+.opt:hover{background:var(--chrome)}
+.opt[aria-pressed="true"]{background:var(--lime)}
+.qfoot{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+</style>
+<div class="win qwin">
+  <div class="bar">hair_quiz<i aria-hidden="true"><b></b><b></b></i></div>
+  <div class="prog" aria-hidden="true"><div id="qProg" style="width:8%"></div></div>
+  <div class="pad" id="qBody"></div>
+</div>
+</section>
+
+<section id="v-routine" hidden>
+<style>
+.sum{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end;margin:8px 0 18px}
+.lead{margin:0;font-size:18px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.calpad{background:var(--paper)}
+.calhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
+.snap{font:400 20px/1 var(--pix);background:var(--lime);border:2px solid var(--ink);padding:3px 8px;transform:rotate(2deg);white-space:nowrap}
+.cal{display:grid;grid-template-columns:var(--cols);border:2.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.cd{border-right:2px solid var(--ink);min-width:0;background:var(--paper)}
+.cd:last-child{border-right:0}
+.cd>b{display:block;font:700 17px/1 var(--cond);text-transform:uppercase;letter-spacing:1px;text-align:center;padding:8px 2px;background:var(--chrome);border-bottom:2px solid var(--ink)}
+.cd.wash>b{background:var(--cyan)}.cd.bond>b{background:var(--magenta)}
+.cd>em{display:block;text-align:center;font:italic 400 22px/1 var(--serif);padding:8px 2px 2px}
+.cd.off{background:var(--chrome)}.cd.off>em{color:var(--muted);font-size:18px}
+.cd ul{list-style:none;margin:0;padding:6px 8px 10px;display:grid;gap:6px}
+.cd li{display:flex;gap:7px;align-items:center;font-size:13.5px;line-height:1.15}
+.cd li b{font-weight:600;display:block}.cd li small{color:var(--purple);font-weight:500;font-size:12.5px}
+.cd li.div{font:700 11.5px/1 var(--cond);text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);border-top:2px dotted var(--ink);padding-top:6px;margin-top:2px}
+.calfoot{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14.5px}
+.calfoot div{display:flex;gap:7px;align-items:center}
+.days{display:grid;gap:12px;margin-top:14px}
+.day{display:grid;grid-template-columns:150px 1fr;border:2.5px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--paper)}
+.day .tag{background:var(--chrome);padding:12px;border-right:2.5px solid var(--ink)}
+.day.wash .tag{background:var(--cyan)}.day.bond .tag{background:var(--magenta)}
+.day .tag b{font:700 21px/1.1 var(--pop);display:block}.day .tag span{font:400 18px/1 var(--pix)}
+.day .tag em{font:700 13px/1.15 var(--cond);font-style:normal;text-transform:uppercase;letter-spacing:.5px;display:block;margin-top:8px}
+.day .body{padding:12px 16px;min-width:0}
+.day.off{grid-template-columns:150px 1fr}.day.off .tag{padding:8px 12px;display:flex;gap:8px;align-items:baseline}.day.off .tag b{font-size:17px}.day.off .body{padding:8px 16px;color:var(--muted)}
+.day ol{margin:0;padding:0;list-style:none}.day li{margin:0 0 10px}
+.stp{display:flex;gap:10px;align-items:flex-start}
+.where{font:700 12.5px/1 var(--cond);text-transform:uppercase;letter-spacing:.8px;color:var(--purple);margin:14px 0 8px}.where:first-child{margin-top:0}
+.callout{background:#FFF7C2;border:2px dashed var(--ink);border-radius:8px;padding:8px 12px;margin:10px 0 0;font-size:15.5px}
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
+.need>div{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;border:2px solid var(--ink);border-radius:8px;padding:10px;background:var(--chrome)}
+.need p{margin:0;flex:1;min-width:150px;font-size:15.5px}.need .links{flex-basis:100%}
+.prod{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 0;border-top:2px dashed rgba(15,0,0,.25)}
+.prod:first-of-type{border-top:0}
+.prod .price{font:400 22px/1 var(--pix);background:var(--lime);border:2px solid var(--ink);border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+.prod .role{font:700 13px/1.2 var(--cond);text-transform:uppercase;letter-spacing:.6px;color:var(--purple)}
+.prod .role .n{font:400 20px/1 var(--pix);color:var(--ink);margin-right:4px}
+.prod p{margin:4px 0;font-size:16px}
+.links{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 2px}
+.links a{font:700 14px/1 var(--cond);text-transform:uppercase;letter-spacing:.5px;text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:5px;padding:6px 9px;background:var(--paper)}
+.links a.az{background:#FFE9A8}.links a.st{background:#E7D2FF}.links a.br{background:#CFEFFC}
+details{margin-top:6px}summary{cursor:pointer;font-size:14.5px;color:var(--muted)}
+.alt-row{font-size:14.5px;margin:8px 0;display:flex;gap:10px;align-items:flex-start}
+#copyOut{width:100%;height:160px;font:14px/1.4 ui-monospace,monospace;margin-top:10px}
+.gap{margin-top:24px}
+@media(max-width:700px){.sum{grid-template-columns:1fr}.cal{grid-template-columns:1fr}.cd{border-right:0;border-bottom:2px solid var(--ink);display:grid;grid-template-columns:64px 1fr}.cd:last-child{border-bottom:0}.cd>b{grid-row:1/3;border-bottom:0;border-right:2px solid var(--ink);display:flex;align-items:center;justify-content:center}.cd>em{text-align:left;padding:6px 10px 0}.cd.off>em{padding:6px 10px}.cd ul{grid-column:2}
+ .day,.day.off{grid-template-columns:1fr}.day .tag{border-right:0;border-bottom:2.5px solid var(--ink);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.day .tag em{margin:0}.prod{grid-template-columns:64px 1fr;gap:12px}.shot.lg{width:64px;height:84px}}
+</style>
+<div id="rEmpty" class="win" style="max-width:640px;margin:10px auto"><div class="bar">my_routine<i aria-hidden="true"><b></b><b></b></i></div><div class="pad"><h3>No routine yet</h3><p>Take the quiz or use quick build on the start screen. Your calendar shows up here.</p><a class="btn" href="#quiz">Take the quiz</a></div></div>
+<div id="rOut"></div>
+</section>
+
+<section id="v-steps" hidden>
+<style>
+.viewer{display:grid;grid-template-columns:230px 1fr}
+.slist{background:var(--chrome);border-right:2.5px solid var(--ink);display:flex;flex-direction:column;padding:6px 0}
+.li{display:flex;gap:10px;align-items:baseline;text-align:left;background:none;border:0;padding:7px 12px;font-size:15.5px;font-weight:500}
+.li span{font:400 20px/1 var(--pix);min-width:22px;color:var(--purple)}
+.li:hover{background:var(--paper)}.li[aria-pressed="true"]{background:var(--lime)}
+.slide{min-height:420px;min-width:0}
+.slide p{max-width:62ch}
+.shead{display:flex;gap:16px;align-items:center;margin-bottom:10px}
+.shead h3{font:700 clamp(24px,4vw,34px)/1.05 var(--pop)}
+.big{font:400 110px/.7 var(--pix);color:var(--purple)}
+.stamp{display:table;font:700 13px/1 var(--cond);text-transform:uppercase;letter-spacing:1px;border:2.5px solid var(--ink);padding:4px 8px;margin-bottom:6px;transform:rotate(-3deg)}
+.stamp.req{background:var(--magenta)}.stamp.dash{border-style:dashed}
+.cad{background:var(--lime);border-radius:6px;padding:8px 12px;font-size:16px}
+.grp{font:700 13px/1 var(--cond);text-transform:uppercase;letter-spacing:.8px;color:var(--purple);margin:18px 0 8px}
+.pl{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.pl li{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--ink);border-radius:8px;padding:8px;font-size:15px;line-height:1.25}
+.pl .links a{font-size:12px;padding:4px 6px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{border:2px solid var(--ink);padding:7px 10px;vertical-align:top;text-align:left}
+th{font:700 15px/1 var(--cond);text-transform:uppercase;letter-spacing:1px;background:var(--chrome);text-align:center}
+.cal-t td{width:14.28%;font-size:14.5px}.cal-t td b{display:block}.cal-t .wash{background:#BFE8F8}.cal-t .bond{background:#FFC2F7}.cal-t .off{color:var(--muted);background:var(--chrome);text-align:center}.cal-t{min-width:640px;margin:12px 0}
+.sfoot{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;border-top:2.5px solid var(--ink);font:400 20px/1 var(--pix)}
+@media(max-width:760px){.viewer{grid-template-columns:1fr}.slist{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:2.5px solid var(--ink);padding:0}.li{flex:none;flex-direction:column;gap:2px;max-width:120px;border-right:2px solid var(--ink)}.big{font-size:80px}}
+</style>
+<div class="win">
+  <div class="bar"><span id="sTitle">the_method</span><i aria-hidden="true"><b></b><b></b></i></div>
+  <div class="viewer">
+    <div class="slist" id="sList" aria-label="Slides"></div>
+    <div class="pad slide" id="sSlide"></div>
+  </div>
+  <div class="sfoot"><button class="btn ghost sm" id="sPrev">Back</button><span id="sCount"></span><button class="btn ghost sm" id="sNext">Next</button></div>
+</div>
+</section>
+
+<section id="v-about" hidden>
+<style>.about{max-width:760px;margin:10px auto 0}.about h3{margin-top:18px}.about h3:first-child{margin-top:0}.about p{margin:6px 0;max-width:64ch;font-size:16px}</style>
+<div class="win about">
+  <div class="bar">about_privacy_terms<i aria-hidden="true"><b></b><b></b></i></div>
+  <div class="pad">
+    <h3>What this is</h3>
+    <p>A fan-made helper for choosing products from Abbey Yung's updated hair care routine. The steps, product names, product photos and usage notes come from her video and guide slides. The quiz logic, the schedules for 1, 2 and 4 wash days, and the price estimates were added here. Abbey Yung and the brands shown have no involvement in this page.</p>
+    <h3>Privacy</h3>
+    <p>There is no sign-up. Your quiz answers are saved in this browser's storage so the page can show your routine again next time. The page does not send them anywhere. Clearing your browser data removes them.</p>
+    <p>Store buttons open Amazon, Ulta, Sephora or a brand's site in a new tab. Those sites have their own privacy policies and cookies.</p>
+    <p id="aff"></p>
+    <h3>Terms</h3>
+    <p>Use this as a starting point and read each product's label. Prices are estimates from late 2026 and change often. Store buttons open a search for the product, except Ulta buttons marked "direct". Products get discontinued and reformulated, so a link may show something different from what the guide describes.</p>
+    <p>This is hair care information. It is no substitute for medical advice. If scalp itching, flaking or shedding keeps going, see a dermatologist.</p>
+  </div>
+</div>
+</section>
+
+</div>
+<script>
+/* ---------- data ---------- */
+const AMAZON_TAG=''; // add an Amazon Associates tag here, e.g. 'yourtag-20'. A disclosure line appears automatically.
+const enc=encodeURIComponent, esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// brand: [label, site, ulta?, sephora?]
+const BR={ep:['Epres','https://epres.com/products/bond-repair-treatment',0,1],ogx:['OGX','https://www.ogxbeauty.com',1,0],lp:["L'Oréal Paris",'https://www.lorealparisusa.com',1,0],ola:['Olaplex','https://olaplex.com',1,1],gar:['Garnier','https://www.garnierusa.com',1,0],pan:['Pantene','https://pantene.com',1,0],k18:['K18','https://www.k18hair.com',0,1],ouai:['OUAI','https://theouai.com',1,1],neu:['Neutrogena','https://www.neutrogena.com',1,0],nio:['Nioxin','https://www.nioxin.com',1,0],grt:['Dr. Groot','https://lgbeauty.com',0,1],red:['Redken','https://www.redken.com',1,0],lpro:["L'Oréal Professionnel",'https://www.lorealprofessionnel.com',1,1],liv:['Living Proof','https://www.livingproof.com',1,1],dove:['Dove','https://www.dove.com',1,0],ami:['amika','https://loveamika.com',1,1],pur:['Pureology','https://www.pureology.com',1,1],niz:['Nizoral','https://www.nizoral.com',1,0],cer:['CeraVe','https://www.cerave.com',1,0],hs:['Head & Shoulders','https://headandshoulders.com',1,0],ke:['Kristin Ess','https://www.kristinesshair.com',1,0],tre:['TRESemmé','https://www.tresemme.com',1,0],bb:['Bumble and bumble','https://www.bumbleandbumble.com',1,1],nym:["Not Your Mother's",'https://notyourmothers.com',1,0],eli:['Elizavecca','',0,0],ori:['Oribe','https://www.oribe.com',0,1],rco:['R+Co','https://www.randco.com',0,0],nex:['Nexxus','https://www.nexxus.com',1,0]};
+const P={};
+`epres|ep|Bond Repair Treatment|48
+ogxbond|ogx|Bond Protein Repair Treatment Mask|10
+lorpre|lp|EverPure Bond Repair Pre-Shampoo Treatment|10
+ola3|ola|No.3PLUS Complete Bond Repair Treatment|30
+oilmist|ogx|Nourishing + Coconut Oil Weightless Hydrating Oil Mist|9
+oilmilk|ogx|Nourishing + Coconut Milk Anti-Breakage Serum|9
+oilmir|ogx|Coconut Miracle Oil Penetrating Oil|9
+clar|lp|EverPure Clarify Shampoo|10
+garn|gar|Fructis Pure Clean Shampoo|5
+psv|pan|Pro-V Sheer Volume Shampoo|6
+k18d|k18|PEPTIDE PREP Clarifying Detox Shampoo|38
+ouai|ouai|Detox Shampoo|32
+neush|neu|Hair Restore Exfoliating Scalp Shampoo|13
+ogxpro|ogx|ProGrowth + Peptide Exfoliating Scalp Shampoo|10
+niosh|nio|Hair Fall Defense Shampoo|28
+grsh|grt|Scalp Revitalizing Solution Hair Thickening Shampoo|30
+redgrow|red|Acidic Grow Full Densifying Shampoo|30
+metal|lpro|Metal Detox Shampoo|38
+lpdet|liv|Clarifying Detox Shampoo|34
+glysh|lp|Elvive Glycolic Gloss Shampoo|7
+glosh|lp|EverPure Glossing Shampoo|10
+bondsh|lp|EverPure Bond Repair Shampoo|10
+dirsh|dove|Intensive Repair Shampoo|8
+dbssh|dove|Bond Strength Shampoo|8
+kuresh|ami|The Kure Bond Repair Shampoo|28
+pursh|pur|Strength Cure Shampoo|38
+abcsh|red|Acidic Bonding Concentrate Shampoo|30
+pansh|pan|Abundant & Strong Shampoo|10
+ddsh|dove|Scalp + Hair Therapy Density Boost Shampoo|10
+tsal|neu|T/Sal+ 3% Salicylic Acid Therapeutic Shampoo|10
+niz|niz|Anti-Dandruff Shampoo|16
+ddad|dove|DermaCare Scalp Anti-Dandruff Shampoo|8
+cera|cer|Anti-Dandruff Hydrating Shampoo|10
+hs|hs|Classic Clean Dandruff Shampoo|8
+k18m|k18|Leave-In Molecular Repair Hair Mask|75
+glyc|lp|Elvive Glycolic Gloss Conditioner|7
+gloc|lp|EverPure Glossing Conditioner|10
+bondc|lp|EverPure Bond Repair Conditioner|10
+dirc|dove|Intensive Repair Conditioner|8
+dbsc|dove|Bond Strength Conditioner|8
+kurec|ami|The Kure Bond Repair Conditioner|28
+purc|pur|Strength Cure Conditioner|38
+abcc|red|Acidic Bonding Concentrate Conditioner|30
+cer100|eli|CER-100 Collagen Ceramide Coating Protein Treatment|9
+pmrc|pan|Miracle Rescue Deep Repair Conditioner|7
+pmrm|pan|Miracle Rescue Intensive Bond Repair Mask|9
+dirm|dove|Intensive Repair 10-in-1 Serum Mask|9
+dbsm|dove|Bond Strength 10-in-1 Serum Mask|9
+kurem|ami|The Kure Intense Repair Mask|38
+ke|ke|High Gloss Instant Rinse|15
+ww|lp|Elvive 8 Second Wonder Water|10
+lam|lp|EverPure Glossing 5-Minute Lamination Mask|13
+flash|ami|Flash Instant Shine Mask|28
+pser|pan|Abundant & Strong Daily Scalp & Root Serum|15
+nser|neu|Hair Restore Advanced Growth Support Serum|22
+dser|dove|Scalp + Hair Therapy Density Boost Serum|15
+nioser|nio|Hair Fall Defense Serum|45
+grser|grt|Scalp Barrier Boost Oil-in-Serum|30
+tbc|liv|Triple Bond Complex Leave-In Treatment|45
+pess|pan|Pro-Vitamin Essence Weightless Leave-On Treatment|15
+ctm|pan|Deep Nourishing Leave-In Cream-to-Mist|10
+pm10|pan|Miracle Rescue 10-in-1 Multitasking Spray|7
+trh|tre|Protecting Heat Styling Spray|7
+trk|tre|Keratin Smooth Blowout Heat Protect Spray|7
+ogxhp|ogx|Bond Protein Repair Heat Protect Spray|10
+ep21|lp|EverPure Moisture 21-in-1 Leave-In|9
+one|red|One United All-in-One Treatment|28
+cf|pur|Color Fanatic Multi-Tasking Leave-In Spray|32
+hiop|bb|Hairdresser's Invisible Oil Heat/UV Protective Primer|34
+astro|k18|AstroLift Reparative Volume Spray|32
+tvm|tre|Volume Mousse|7
+nas|nex|Air Shape Workable Mist|16
+tdt|tre|Dry Texture Finishing Spray|7
+lpdv|liv|Full Dry Volume & Texture Spray|34
+abcser|red|Acidic Bonding Concentrate 24/7 Night & Day Serum|34
+dream|pur|Strength Cure Dream Healer Serum|38
+mm|ami|Midnight Mender Overnight Strength Repair Treatment|30
+pm3|pan|Miracle Rescue 3-in-1 Leave-In or Rinse-Out Conditioner|7
+abcli|red|Acidic Bonding Concentrate Leave-In Treatment|32
+hioc|bb|Hairdresser's Invisible Oil Long Last Styling Cream|34
+bpro|ogx|Bond Protein Repair Oil|10
+argdry|ogx|Argan Oil of Morocco Weightless Healing Dry Oil|9
+argpen|ogx|Argan Oil of Morocco Penetrating Oil|9
+lpoil|liv|No Frizz Vanishing Oil|34
+star|ami|Superfruit Star Lightweight Hair Styling Oil|28
+hio|bb|Hairdresser's Invisible Oil|42
+lpheat|liv|Perfect Hair Day Heat Styling Spray|32
+oribe|ori|Gold Lust Dry Heat Protection Spray|46
+shield|ami|The Shield Anti-Humidity Spray|28
+bleu|rco|BLEU Hypersonic Heat Styling Mist|54
+perk|ami|Perk Up Plus Extended Clean Dry Shampoo|28
+lpadv|liv|Perfect Hair Day Advanced Clean Dry Shampoo|32
+lpsheer|liv|Perfect Hair Day Sheer Clean Dry Shampoo Mist|32
+dvf|dove|Volume & Fullness Dry Shampoo|7
+nym|nym|Clean Freak Advanced Dry Shampoo|8
+ebf|lp|Elvive Big Fresh Volumizing Dry Shampoo|8`.split('\n').forEach(l=>{const[i,b,n,p]=l.split('|');P[i]={id:i,b,n,p:+p,full:BR[b][0]+' '+n}});
+// direct Ulta product pages listed in the guide
+const UL={ogxbond:'repair-protect-bond-protein-repair-treatment-mask-pimprod2059201?sku=2661077',lorpre:'everpure-sulfate-free-bond-repair-pre-shampoo-treatment-pimprod2036483?sku=2602915',ola3:'no3plus-complete-bond-repair-pre-shampoo-hair-treatment-pimprod2057274?sku=2651909',oilmist:'nourishing-coconut-oil-weightless-hydrating-oil-mist-xlsImpprod4650001?sku=2249696',oilmir:'coconut-miracle-oil-penetrating-oil-xlsImpprod14071348?sku=2302495',clar:'everpure-sulfate-free-clarify-shampoo-pimprod2042392?sku=2617200',ouai:'clarifying-detox-shampoo-pimprod2015770?sku=2565432',ogxpro:'progrowth-peptide-exfoliating-scalp-shampoo-pimprod2056033?sku=2649554',niosh:'hair-fall-defense-shampoo-pimprod2046063?sku=2628323',redgrow:'acidic-grow-full-system-densifying-shampoo-pimprod2057366?sku=2653017',lpdet:'clarifying-detox-shampoo-pimprod2042821?sku=2635428',glysh:'elvive-glycolic-gloss-shine-boosting-shampoo-pimprod2056674?sku=2650923',glosh:'everpure-sulfate-free-glossing-shampoo-shine-smoothness-pimprod2049540?sku=2633796',bondsh:'everpure-sulfate-free-bond-repair-shampoo-pimprod2025804?sku=2582256',bondc:'everpure-sulfate-free-bond-repair-conditioner-pimprod2025800?sku=2582257',glyc:'elvive-glycolic-gloss-shine-boosting-conditioner-pimprod2056676?sku=2650848',gloc:'everpure-sulfate-free-glossing-conditioner-lasting-shine-pimprod2049541?sku=2633795',ke:'high-gloss-instant-rinse-pimprod2063248?sku=2667115',nioser:'hair-fall-defense-serum-pimprod2037856?sku=2607442',tbc:'triple-bond-complex-leave-in-hair-treatment-pimprod2034628?sku=2600419',lpsheer:'sheer-clean-non-aerosol-micellar-dry-shampoo-mist-pimprod2060636?sku=2661018',nym:'clean-freak-advanced-dry-shampoo-pimprod2056417?sku=2649484'};
+const HAS=new Set('abcc abcli abcser abcsh argdry argpen astro bleu bondc bondsh bpro cer100 cera cf clar ctm dbsc dbsm dbssh ddad ddsh dirc dirm dirsh dream dser dvf ebf ep21 flash garn gloc glosh glyc glysh grser grsh hio hioc hiop hs k18d k18m ke kurec kurem kuresh lam lorpre lpadv lpdet lpdv lpheat lpoil lpsheer metal mm nas neush nioser niosh niz nser nym ogxbond ogxhp ogxpro oilmist ola3 one oribe ouai pansh perk pess pm10 pm3 pmrc pmrm pser psv purc pursh redgrow shield star tbc tdt trh trk tsal tvm ww'.split(' '));
+function shot(id,cls){return `<span class="shot ${cls||''}">${HAS.has(id)?`<img src="img/${id}.webp" alt="" loading="lazy">`:'<svg viewBox="0 0 40 80" aria-hidden="true"><rect x="15" y="3" width="10" height="12"/><path d="M9 26q0-9 9-9h4q9 0 9 9v42q0 9-9 9h-4q-9 0-9-9z"/></svg>'}</span>`}
+function linkList(id){const p=P[id],b=BR[p.b],q=enc(p.full.replace(/[()]/g,'')).replace(/'/g,'%27'),L=[];
+  L.push(['az','Amazon',`https://www.amazon.com/s?k=${q}${AMAZON_TAG?'&tag='+enc(AMAZON_TAG):''}`]);
+  if(b[2])L.push(['st','Ulta'+(UL[id]?' (direct)':''),UL[id]?'https://www.ulta.com/p/'+UL[id]:'https://www.ulta.com/search?search='+q]);
+  if(b[3])L.push(['st','Sephora','https://www.sephora.com/search?keyword='+q]);
+  if(b[1])L.push(['br',b[1].replace(/^https?:\/\/(www\.)?/,'').split('/')[0],b[1]]);
+  return L;}
+function links(id){return '<div class="links">'+linkList(id).map(([c,l,u])=>`<a class="${c}" href="${u}" target="_blank" rel="noopener${c==='az'?' sponsored':''}">${esc(l)}</a>`).join('')+'</div>'}
+
+/* ---------- the 12 steps (guide cards) ---------- */
+const STEPS=[
+{n:1,t:'Pre-shampoo bond repair',req:0,what:'Goes on dry hair before the shower. Saturate your lengths down to the ends, apply it evenly, and leave it for the time on the label so it can get inside the hair.',cad:'Abbey: 2 of her 3 wash days, 10+ minutes. One of three places bond repair can live.',g:[['Her pick (a watery mist)',['epres']],['Creamier options',['ogxbond','lorpre','ola3']]]},
+{n:2,t:'Pre-shampoo oil',req:0,what:'A light coat on lengths and ends for 20 minutes. It makes wet hair much easier to detangle, which means less breakage. Start with a little. Too much is hard to wash out.',cad:'Same days as step 1. Short on time? Alternate: bond repair one wash, oil the next.',g:[['Fine or thin hair',['oilmist']],['Medium hair',['oilmilk']],['Coarse, bleached or very tangly',['oilmir']]]},
+{n:3,t:'Deep cleaning shampoo',req:1,what:'Stronger cleaning that removes oil, dirt and buildup without leaving conditioners behind. Abbey calls this one of the most important steps. If one of these covers your concerns, it can be your only shampoo.',cad:'At least once a week. Abbey uses one every wash.',g:[['Deep clean',['clar','garn','psv','k18d','ouai']],['Deep clean + exfoliate the scalp',['neush','ogxpro']],['Deep clean + scalp health and hair retention',['niosh','grsh','redgrow']]]},
+{n:4,t:'Benefit shampoo',req:0,what:'A second shampoo that does a job on top of cleaning. Four kinds. Pick the one that matches your concern, or skip this step.',cad:'Chelating: weekly for hard water. Strengthening: as needed for damage. Scalp health: as often as you can. Medicated: every wash until symptoms calm down, ideally 3x a week.',g:[['Chelating (hard water)',['clar','metal','lpdet','k18d','ouai']],['Strengthening (damage)',['glysh','glosh','bondsh','dirsh','dbssh','kuresh','pursh','abcsh']],['Scalp health',['neush','ogxpro','pansh','ddsh','grsh','redgrow','niosh']],['Medicated (itching, flaking, scaling)',['tsal','niz','ddad','cera','hs']]]},
+{n:5,t:'Post-shampoo bond repair',req:0,what:'On this day, skip steps 1 and 2. Deep clean, squeeze out the water, apply, wait, then condition. For the creamy ones you can do a "bond repair sandwich": deep clean, treatment for 3 to 10 minutes, strengthening shampoo, then conditioner. That keeps hair from feeling weighed down.',cad:'About once a week. K18 once every few weeks (towel-squeeze, 4 minutes), the others on the weeks between.',g:[['Every few weeks',['k18m']],['Weekly options',['ogxbond','lorpre','ola3']]]},
+{n:6,t:'Conditioning',req:1,what:'At least one conditioning product after shampoo, every wash. Conditioner, mask or gloss all count. Layer two if you want two benefits, like repair then shine. Finish with a thorough rinse.',cad:'Every single wash day. Not skippable.',g:[['Conditioners',['glyc','gloc','bondc','dirc','dbsc','kurec','purc','abcc']],['Hair masks',['cer100','pmrc','pmrm','ogxbond','dirm','dbsm','kurem']],['Glosses (optional)',['ww','ke','lam','flash']]]},
+{n:7,t:'Leave-on scalp serum',req:0,what:'The one brand new step in the update. Goes on the scalp, wet or dry. On wash days it is the first thing after the shower.',cad:'Daily. Abbey applies hers every night.',g:[['She uses these nightly',['pser','nser']],['Other options',['dser','nioser','grser']]]},
+{n:8,t:'Post-wash bond repair',req:0,what:'The third place bond repair can go. Living Proof is the more reparative one but needs 10 minutes before anything else goes on. Pantene is a weightless spray with no wait.',cad:'1 to 2 times a week, or more. Skip if you already do step 1 or 5 and that is enough for you.',g:[['Leave-in bond repair',['tbc','pess']]]},
+{n:9,t:'Leave-in conditioner + heat protection',req:1,what:'Conditioning, detangling and heat protection in one product. Apply generously to damp hair.',cad:'Every wash day.',g:[['Leave-in sprays with heat protection',['ctm','pm10','trh','trk','ogxhp','ep21','one','cf','hiop']]]},
+{n:10,t:'Styling',req:0,what:'Completely up to you. Any stylers, in any order, or none.',cad:'Whenever you feel like it.',g:[['Some of her favorites',['astro','tvm','nas','tdt','lpdv']]]},
+{n:11,t:'Style sealers',req:0,what:'A serum, cream or oil as the last step if you still want more smoothing, softness, shine or frizz control after your leave-in. The OGX coconut oils from step 2 work here too.',cad:'Only when you need it.',g:[['Serums and creams',['abcser','dream','mm','pm3','abcli','hioc']],['Oils',['bpro','argdry','argpen','lpoil','star','hio']]]},
+{n:12,t:'Between-wash care',req:0,what:'Three optional helpers for the days you do not wash. Recondition dry lengths with any sealer from step 11. Mist a dry heat protectant before hot tools, because wet hair clumps and strands get missed. Use dry shampoo on greasy roots, as long as you keep washing on schedule.',cad:'As needed on off days.',g:[['Dry heat protectants',['lpheat','oribe','shield','bleu']],['Dry shampoos',['lpsheer','nym','ebf','perk','lpadv','dvf']]]}
+];
+
+/* ---------- quiz ---------- */
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], D3=DAYS.map(d=>d.slice(0,3));
+const Q=[
+{k:'level',q:'How much routine do you want?',sub:'Pick the one you will keep doing in week six.',o:[['min','No frills','The 3 must-haves plus 1 targeted fix. About 4 products.'],['core','The useful middle','Must-haves plus treatments for your top concerns. About 5 to 8 products.'],['full','The whole thing','All 12 steps across a multi-day week, tuned to your hair.']]},
+{k:'washes',q:'How many times a week do you wash your hair?',o:[[1,'Once'],[2,'Twice'],[3,'Three times','This is Abbey\'s own schedule.'],[4,'Four or more']]},
+{k:'strand',q:'Look at one single strand. How thick is it?',sub:'Judge a single strand. How much hair you have is a separate question.',o:[['fine','Fine','Hard to feel between your fingers. Gets weighed down fast.'],['medium','Medium','Somewhere in the middle.'],['coarse','Coarse or thick','You can clearly feel it. Soaks up product.']]},
+{k:'texture',q:'What is your natural texture?',o:[['straight','Straight'],['wavy','Wavy'],['curly','Curly'],['coily','Coily']]},
+{k:'damage',q:'How much has your hair been through?',o:[[0,'Not much','No color, not much heat.'],[1,'Some','Color, highlights, or heat most weeks.'],[2,'A lot','Bleach, breakage, or it knots up the second it gets wet.']]},
+{k:'heat',q:'How do you usually dry and style it?',o:[['air','Air dry','Little or no heat.'],['blow','Blow dry on wash day'],['tools','Blow dry plus hot tools','Straightener or curling iron, sometimes on dry hair between washes.']]},
+{k:'scalp',q:'What is your scalp doing lately?',sub:'Pick the one that bothers you most.',o:[['ok','Nothing much','It feels fine.'],['oily','Oily or lots of buildup','Roots get greasy fast or feel coated.'],['flaky','Itching, flaking or scaling'],['thin','Shedding or thinning','You want to keep the hair you have and help it grow in healthier.']]},
+{k:'water',q:'Do you have hard water?',sub:'Clues: white crust on faucets, soap that does not lather well, hair that feels coated or dull right after washing.',o:[['hard','Yes'],['soft','No'],['unsure','Not sure']]},
+{k:'issues',multi:1,q:'What else bugs you? Pick any that fit.',o:[['tangles','Tangles after washing'],['dull','Dull, no shine'],['frizz','Frizz'],['drybetween','Dry or rough between washes'],['greasy','Greasy roots between washes'],['flat','Flat, weighed down easily']]},
+{k:'prewash',q:'How much time do you have before you get in the shower?',sub:'Pre-shampoo treatments sit on dry hair for 10 to 30 minutes.',o:[[30,'About 30 minutes','Room for both pre-shampoo treatments.'],[10,'10 to 20 minutes','One treatment per wash, alternating.'],[0,'None','Straight into the shower. Treatments move to after shampoo.']]},
+{k:'budget',q:'What do you want to spend on the starting kit?',sub:'We fit the most important products first and tell you what got left out.',o:[[50,'Under $50'],[100,'Under $100'],[200,'Under $200'],[0,'No limit','Show me her first picks.']]},
+{k:'start',q:'Which day should Day 1 of your wash week land on?',sub:'You can change this later on the results screen.',o:DAYS.map((d,i)=>[i,d])}
+];
+const DEF={level:'core',washes:3,strand:'medium',texture:'straight',damage:0,heat:'blow',scalp:'ok',water:'soft',issues:[],prewash:30,budget:100,start:1};
+
+/* ---------- routine builder (pure) ---------- */
+const PRI=['deep','cond','leavein','medicated','scalpsh','chelate','serum_hi','strength','prebond','postbond','oil','serum','mask','gloss','sealer','dryshampoo','postwash','dryheat','k18'];
+const ROLE={deep:'Step 3 · Deep cleaning shampoo',cond:'Step 6 · Conditioner',leavein:'Step 9 · Leave-in + heat protection',medicated:'Step 4 · Medicated shampoo',scalpsh:'Step 4 · Scalp health shampoo',chelate:'Step 4 · Chelating shampoo',serum:'Step 7 · Scalp serum',strength:'Step 4 · Strengthening shampoo',prebond:'Step 1 · Pre-shampoo bond repair',postbond:'Step 5 · Post-shampoo bond repair',oil:'Step 2 · Pre-shampoo oil',mask:'Step 6 · Hair mask',gloss:'Step 6 · Gloss',sealer:'Step 11 · Style sealer',dryshampoo:'Step 12 · Dry shampoo',postwash:'Step 8 · Post-wash bond repair',dryheat:'Step 12 · Dry heat protectant',k18:'Step 5 · K18 (every 3rd week)'};
+function build(A){
+  const iss=new Set(A.issues||[]),dmg=+A.damage,full=A.level==='full',min=A.level==='min',B=+A.budget||0;
+  const curly=A.texture==='curly'||A.texture==='coily',light=A.strand==='fine'||iss.has('flat');
+  const want=[],W=(slot,ids,why,req)=>want.push({slot,ids,why,req:!!req});
+  // shampoo
+  const hard=A.water==='hard';
+  if(A.scalp==='oily')W('deep',['ogxpro','neush'],'Deep cleans and exfoliates scalp buildup in one bottle.',1);
+  else if(A.scalp==='thin'&&!(B&&B<=50))W('deep',['niosh','grsh','redgrow'],'Counts as your deep clean and supports scalp health and hair retention.',1);
+  else if(hard)W('deep',['clar','lpdet','ouai','k18d'],'Deep cleans and also chelates, which removes hard water minerals.',1);
+  else W('deep',light?['psv','clar','garn']:['clar','garn','psv'],'Clears oil, dirt and product buildup so everything after it works.',1);
+  if(A.scalp==='thin'&&B&&B<=50)W('scalpsh',['pansh','ddsh'],'Budget-friendly scalp health shampoo for hair retention.');
+  if(hard&&(A.scalp==='oily'||(A.scalp==='thin'&&!(B&&B<=50))))W('chelate',['clar','metal','lpdet'],'Removes hard water deposits that leave hair dull, dry and brittle.');
+  if(A.scalp==='flaky')W('medicated',['tsal','niz','cera','ddad','hs'],'Active ingredients that control itching, flaking and scaling.');
+  // must-haves
+  W('cond',dmg?(iss.has('dull')?['gloc','bondc','glyc']:['bondc','glyc','dirc']):(iss.has('dull')?['gloc','glyc']:['glyc','gloc','dirc']),'One conditioning product after every shampoo. Protects hair and helps you keep length.',1);
+  W('leavein',light?['ctm','pm10','ep21']:['ctm','ep21','pm10','one'],'Detangles and protects from heat in one spray.',1);
+  // concern driven
+  if(A.scalp==='thin'||full)W(A.scalp==='thin'?'serum_hi':'serum',['pser','nser','dser','grser','nioser'],A.scalp==='thin'?'Daily leave-on support for scalp health and hair retention.':'Daily leave-on scalp care. Abbey uses hers every night.');
+  if(dmg||iss.has('tangles')||iss.has('frizz')||iss.has('drybetween')||iss.has('dull')||full)W('strength',iss.has('dull')?['glosh','glysh','bondsh']:dmg?['bondsh','glysh','glosh']:['glysh','glosh','bondsh'],'A gentler shampoo that strengthens and leaves conditioning behind, for softness and easier detangling.');
+  const pre=+A.prewash>0;
+  if(pre&&(dmg||full))W('prebond',['epres','ogxbond','lorpre','ola3'],'Bond repair on dry hair before the shower. Epres is the mist Abbey uses.');
+  if(full||(dmg&&!pre))W('postbond',['ogxbond','lorpre','ola3'],'Weekly bond repair right after shampoo, on the day you skip pre-shampoo treatments.');
+  const oilId=(dmg===2||A.strand==='coarse'||A.texture==='coily')?'oilmir':A.strand==='fine'?'oilmist':'oilmilk';
+  const wantOil=pre&&(iss.has('tangles')||dmg===2||A.strand==='coarse'||full);
+  if(wantOil)W('oil',[oilId],'Pre-shampoo oil matched to your strand thickness. Makes wet hair easier to detangle.');
+  if(full&&(dmg||A.strand==='coarse'||curly||iss.has('drybetween')))W('mask',['pmrm','dirm','cer100','kurem'],'A richer conditioning step once a week in place of conditioner.');
+  if(iss.has('dull'))W('gloss',['ke','ww','lam','flash'],'Rinse-out gloss for shine and slip after conditioner.');
+  if(iss.has('frizz')||iss.has('drybetween')||dmg===2||A.strand==='coarse'||curly)W('sealer',wantOil?[oilId,'argdry']:light?['argdry','pm3','bpro']:['argpen','bpro','argdry'],wantOil?'Your pre-shampoo oil doubles as a finishing oil, so no extra purchase.':'A last light layer to smooth, soften and tame frizz.');
+  if(iss.has('greasy'))W('dryshampoo',['nym','ebf','lpsheer'],'For the odd day your roots need a refresh. An occasional helper, not a daily one.');
+  if(full&&dmg)W('postwash',dmg===2&&!light?['tbc','pess']:['pess','tbc'],'A third round of bond repair after the shower, as a leave-in.');
+  if(A.heat==='tools')W('dryheat',['lpheat','shield','oribe','bleu'],'Dry aerosol heat protection for hot tools on dry hair. Her picks here are all higher priced.');
+  if(full&&dmg===2&&(!B||B>=200))W('k18',['k18m'],'Stronger bond repair for very damaged hair, used every third week.');
+  let list=want.sort((a,b)=>PRI.indexOf(a.slot)-PRI.indexOf(b.slot));
+  const cut=[];
+  if(min){let extra=0;list=list.filter(w=>w.req||(extra++<1)||(cut.push({...w,pick:w.ids[0],level:1}),0));}
+  // pass 1: cheapest that fits, reuse what you already own
+  const own=new Map(),cost=id=>own.has(id)?0:P[id].p;let total=0;const take=[];
+  for(const w of list){const pick=w.ids.find(i=>own.has(i))||w.ids.slice().sort((a,b)=>P[a].p-P[b].p)[0],c=cost(pick);
+    if(w.req||!B||total+c<=B){w.pick=pick;total+=c;own.set(pick,(own.get(pick)||0)+1);take.push(w);}else cut.push({...w,pick});}
+  // pass 2: upgrade to the first-choice product where the budget allows
+  for(const w of take){const best=w.ids[0];if(best===w.pick)continue;
+    const d=(own.has(best)?0:P[best].p)-(own.get(w.pick)===1?P[w.pick].p:0);
+    if(!B||total+d<=B){own.set(w.pick,own.get(w.pick)-1);if(!own.get(w.pick))own.delete(w.pick);own.set(best,(own.get(best)||0)+1);w.pick=best;total+=d;}}
+  const S={};take.forEach(w=>S[w.slot==='serum_hi'?'serum':w.slot]=w.pick);
+  // ----- schedule -----
+  const n=Math.min(4,Math.max(1,+A.washes)),offs={1:[0],2:[0,3],3:[0,2,4],4:[0,2,4,6]}[n];
+  const hasPre=!!(S.prebond||S.oil),hasPost=!!S.postbond;
+  let types={1:['A'],2:['A','B'],3:['A','B','A'],4:['A','B','A','C']}[n];
+  if(!hasPost)types=types.map(t=>t==='B'?'C':t);
+  if(!hasPre)types=types.map(t=>t==='A'?'C':t);
+  const alt=+A.prewash===10&&S.prebond&&S.oil;
+  const deepEvery=!(S.strength||S.medicated||S.scalpsh)||A.scalp==='oily'||(A.scalp==='thin'&&!S.scalpsh);
+  const use={},mark=(slot,i)=>{(use[slot]=use[slot]||[]).push(i)};
+  const nm=id=>P[id].full, creamy=id=>id!=='epres';
+  const week=[];let wi=0,aCount=0;
+  for(let d=0;d<7;d++){
+    const dow=(+A.start+d)%7,isWash=offs.includes(d),day={d:d+1,dow,wash:isWash,steps:[],type:''};
+    if(isWash){const ty=types[wi],i=wi++;day.type=ty;const st=(where,slot,how)=>{day.steps.push({where,slot,id:S[slot],how,tm:{prebond:S.prebond==='epres'?'leave in 10 min':'leave in, see label',oil:'leave in 20 min',postbond:'wait 3 to 10 min',postwash:S.postwash==='tbc'?'then wait 10 min':'',medicated:'leave on, see label'}[slot]||''});mark(slot,dow)};
+      if(ty==='A'){aCount++;const doBond=S.prebond&&(!alt||aCount%2===1),doOil=S.oil&&(!alt||aCount%2===0);
+        if(doBond)st('Before the shower','prebond',S.prebond==='epres'?'Mist dry lengths down to the ends until saturated. Wait at least 10 minutes.':'Work through dry lengths and ends, evenly. Leave on for the time on the label (usually 3 to 10 minutes or more).');
+        if(doOil)st('Before the shower','oil',(doBond?'Layer over the top. ':'')+'A light coat on lengths and ends only. Wait 20 minutes. Less is more here.');
+        if(alt&&n===1)day.note='With one wash a week, swap between bond repair and oil week by week.';}
+      const deepToday=deepEvery||i===0||ty==='B';
+      if(S.chelate&&i===0)st('In the shower','chelate','First shampoo today. Work it through the lengths too, then rinse well.');
+      if(deepToday&&S.deep)st('In the shower','deep',A.scalp==='oily'?'Massage into the scalp for a full minute, then rinse.':'Lather at the scalp, let the suds run through the lengths, rinse.');
+      if(S.scalpsh)st('In the shower','scalpsh','Massage into the scalp and rinse.');
+      if(S.medicated)st('In the shower','medicated','Massage into the scalp and leave it on for the time on the label before rinsing.');
+      if(ty==='B'){st('In the shower','postbond','Squeeze the water out with your hands. Apply through lengths and ends. Wait the time on the label (3 to 10 minutes).');
+        if(S.strength)st('In the shower','strength','The "bond repair sandwich": rewet, then shampoo with this to keep the treatment from weighing hair down.');}
+      else if(S.strength&&(dmg===2||!deepToday||deepEvery))st('In the shower','strength',deepToday?'Second shampoo, right after the deep clean. Adds strength and softness back.':'Your shampoo for today.');
+      if(!day.steps.some(s=>/In the shower/.test(s.where)&&s.slot!=='postbond'))st('In the shower','deep','Lather at the scalp, rinse.');
+      const maskDay=S.mask&&n>1&&(ty==='B'||(!types.includes('B')&&i===offs.length-1));
+      if(maskDay)st('In the shower','mask','In place of conditioner today. Leave on a few minutes, then rinse.');else st('In the shower','cond','Lengths and ends. Leave on a few minutes, then rinse thoroughly.');
+      if(S.gloss&&i===0)st('In the shower','gloss','After conditioner, for the time on the label. Then one last thorough rinse.');
+      if(S.serum)st('After the shower','serum','First thing out of the shower. It goes on the scalp only.');
+      if(S.postwash&&(dmg===2||i%2===0))st('After the shower','postwash',S.postwash==='tbc'?'Work through damp lengths. Wait 10 minutes before any other product.':'Mist through damp lengths. No wait needed.');
+      st('After the shower','leavein','Spray generously through damp lengths and ends before any heat.');
+      if(full)day.steps.push({where:'After the shower',text:'Styling products if you want them (step 10). Skip this if you like.'});
+      if(S.sealer)st('After the shower','sealer',(light?'One small pump':'A small amount')+' on the ends as a last step, only if you still want more smoothness.');
+      if(ty==='B'&&S.k18)day.note=`Every 3rd week, use ${nm(S.k18)} here in place of ${nm(S.postbond)}: deep clean, squeeze hair with a towel, apply, wait 4 minutes, rewet a little, then conditioner. No sandwich shampoo that day.`;
+      if(n===1&&S.mask)day.note=`Every other week, use ${nm(S.mask)} in place of conditioner.`;
+      if(n===1&&hasPre&&S.postbond&&ty==='A')day.note=(day.note?day.note+' ':'')+`Every other week, skip the pre-shampoo steps and use ${nm(S.postbond)} after shampoo in place of them (wait the label time, then conditioner).`;
+    }else{
+      if(S.serum)day.steps.push({slot:'serum',id:S.serum,how:'At night, on the scalp.'});
+    }
+    week.push(day);}
+  const asNeeded=[];
+  if(S.sealer)asNeeded.push({slot:'sealer',id:S.sealer,how:'Between washes, only when lengths feel dry or tangled. A little on the ends.'});
+  if(S.dryheat)asNeeded.push({slot:'dryheat',id:S.dryheat,how:'Mist over dry hair before a straightener or curling iron.'});
+  if(S.dryshampoo)asNeeded.push({slot:'dryshampoo',id:S.dryshampoo,how:'Sparingly, never daily. Best the day before a deep clean wash, so the shampoo clears out the residue.'});
+  const washNames=week.filter(d=>d.wash).map(d=>D3[d.dow]);
+  const cad=slot=>{const u=[...new Set(use[slot]||[])];
+    if(slot==='serum')return 'Every day. Nights on off days, right after the shower on wash days.';
+    if(slot==='dryheat')return 'As needed, before hot tools on dry hair.';
+    if(slot==='dryshampoo')return 'Sparingly. Best the day before a deep clean wash.';
+    if(slot==='k18')return 'Every 3rd week, on your bond repair wash day.';
+    if(slot==='sealer')return 'Wash days as a last step if needed, plus off days when lengths feel dry.';
+    if(n===1&&slot==='mask')return 'Every other week, in place of conditioner.';
+    if(n===1&&slot==='strength'&&!(use[slot]||[]).length)return 'Every other week, as the second shampoo after the bond repair treatment.';
+    if(n===1&&slot==='postbond')return 'Every other week, in place of the pre-shampoo steps.';
+    if(n===1&&alt&&(slot==='oil'||slot==='prebond'))return 'Every other week, taking turns with the other pre-shampoo treatment.';
+    if(!u.length)return 'As needed.';
+    const names=u.map(x=>D3[x]).join(', ');let s=u.length===washNames.length?(n===1?'Every wash':'Every wash day')+': '+names:(u.length===1?'Once a week':u.length+'x a week')+': '+names;
+    if(slot==='medicated')s+='. Every wash until symptoms calm down, then as needed.';
+    return s;};
+  // products list (one row per bottle)
+  const rows=[];take.forEach(w=>{const slot=w.slot==='serum_hi'?'serum':w.slot;let r=rows.find(r=>r.id===w.pick);
+    if(!r){r={id:w.pick,roles:[],alts:[]};rows.push(r);}
+    r.roles.push({slot,why:w.why,cad:cad(slot)});w.ids.filter(i=>i!==w.pick&&!r.alts.includes(i)).forEach(i=>r.alts.push(i));});
+  const notes=[];
+  if(A.water==='unsure')notes.push('Not sure about hard water? If hair starts to feel coated or dull, the L\'Oréal EverPure Clarify shampoo both deep cleans and chelates, so it is a low-cost way to test.');
+  if(curly)notes.push('Abbey does not split her routine by curl pattern. For curly and coily hair we kept deep cleaning to once a week where a gentler shampoo is in your kit, and leaned toward richer products. That part is our adaptation, so adjust to what your hair likes.');
+  if(+A.washes>=4)notes.push('You wash 4 or more times a week. The schedule shows 4 wash days. On any extra washes, repeat the plain wash day (shampoo, conditioner, leave-in).');
+  if(!pre&&(dmg||full))notes.push('No pre-shower time, so pre-shampoo treatments are skipped and bond repair happens after shampoo.');
+  if(S.medicated)notes.push('Scalp symptoms come first in this method. Once itching and flaking settle, you can space the medicated shampoo out. Research Abbey cites suggests 3 times a week is ideal for preventing flare-ups.');
+  return {A,S,rows,cut,total,week,washNames,notes,types,asNeeded};
+}
+
+/* ---------- state + rendering ---------- */
+const KEY='ayr.answers.v1';
+let st={A:null,draft:{...DEF,issues:[]},qi:0,qb:100,qi2:[],si:0};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.level)st.A=s}catch(e){}
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st.A))}catch(e){}}
+
+const QUICK=[['dry','Dry or damaged'],['bleach','Bleached or breaking'],['tangles','Tangles'],['frizz','Frizz'],['dull','Dull'],['flaky','Flaky, itchy scalp'],['oily','Oily scalp, buildup'],['thin','Shedding or thinning'],['hard','Hard water'],['greasy','Greasy between washes'],['flat','Fine, goes flat'],['curly','Curly or coarse'],['tools','Hot tools a lot']];
+function quickAnswers(budget,tags,start){const A={...DEF,issues:[],budget,start,level:budget&&budget<=100?'core':'full'};const t=new Set(tags);
+  if(t.has('dry')){A.damage=1;A.issues.push('drybetween')}
+  if(t.has('bleach')){A.damage=2;A.issues.push('tangles')}
+  ['tangles','frizz','dull','greasy','flat'].forEach(k=>t.has(k)&&!A.issues.includes(k)&&A.issues.push(k));
+  if(t.has('oily'))A.scalp='oily';if(t.has('thin'))A.scalp='thin';if(t.has('flaky'))A.scalp='flaky';
+  if(t.has('hard'))A.water='hard';if(t.has('flat'))A.strand='fine';if(t.has('curly')){A.strand='coarse';A.texture='curly'}
+  if(t.has('tools'))A.heat='tools';return A;}
+const PRESETS=[[50,[],'Under $50','The bare must-haves'],[50,['dry'],'Under $50','Dry, damaged hair'],[100,['dry','frizz'],'Under $100','Dry, damaged and frizzy'],[100,['flaky'],'Under $100','Flaky, itchy scalp'],[100,['thin'],'Under $100','Shedding or thinning'],[100,['hard','dull'],'Under $100','Hard water and dull'],[200,['bleach','tools'],'Under $200','Bleached, plus hot tools'],[0,['bleach','dull'],'No limit','The full 12 steps for fried hair']];
+
+function go(A){st.A=A;save();renderRoutine();location.hash='routine';show('routine');window.scrollTo(0,0);}
+function initStart(){
+  $('qBudget').innerHTML=[[50,'Under $50'],[100,'Under $100'],[200,'Under $200'],[0,'No limit']].map(([v,l])=>`<button class="chip money" data-b="${v}" aria-pressed="${st.qb===v}">${l}</button>`).join('');
+  $('qIssues').innerHTML=QUICK.map(([k,l])=>`<button class="chip" data-i="${k}" aria-pressed="${st.qi2.includes(k)}">${l}</button>`).join('');
+  $('quickStart').innerHTML=DAYS.map((d,i)=>`<option value="${i}"${i===1?' selected':''}>${d}</option>`).join('');
+  $('presets').innerHTML=PRESETS.map((p,i)=>`<button class="preset" data-p="${i}"><b>${p[2]}</b>${p[3]}</button>`).join('');
+}
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.b!==undefined){st.qb=+t.dataset.b;initStart();}
+  else if(t.dataset.i){const k=t.dataset.i;st.qi2=st.qi2.includes(k)?st.qi2.filter(x=>x!==k):[...st.qi2,k];t.setAttribute('aria-pressed',st.qi2.includes(k));}
+  else if(t.id==='quickGo')go(quickAnswers(st.qb,st.qi2,+$('quickStart').value));
+  else if(t.dataset.p){const p=PRESETS[+t.dataset.p];go(quickAnswers(p[0],p[1],+$('quickStart').value));}
+  else if(t.dataset.v!==undefined){const q=Q[st.qi],raw=t.dataset.v,v=isNaN(raw)?raw:+raw;
+    if(q.multi){const a=st.draft.issues;st.draft.issues=a.includes(v)?a.filter(x=>x!==v):[...a,v];renderQuiz();}
+    else{st.draft[q.k]=v;next();}}
+  else if(t.id==='qNext')next();
+  else if(t.id==='qBack'){st.qi=Math.max(0,st.qi-1);renderQuiz();}
+  else if(t.id==='editA'){st.draft={...st.A,issues:[...st.A.issues]};st.qi=0;renderQuiz();}
+  else if(t.id==='copyBtn')copyRoutine();
+  else if(t.dataset.s!==undefined){st.si=+t.dataset.s;renderSteps();}
+  else if(t.id==='sPrev'||t.id==='sNext'){st.si=(st.si|0)+(t.id==='sNext'?1:-1);renderSteps();}
+});
+function next(){if(st.qi<Q.length-1){st.qi++;renderQuiz();}else{go({...st.draft,issues:[...st.draft.issues]});st.qi=0;}}
+function renderQuiz(){const q=Q[st.qi],cur=st.draft[q.k];
+  $('qProg').style.width=((st.qi+1)/Q.length*100)+'%';
+  $('qBody').innerHTML=`<span class="qn">Question ${st.qi+1} of ${Q.length}</span><h2>${esc(q.q)}</h2><p class="qsub">${esc(q.sub||'')}</p>
+  <div class="opts">${q.o.map(([v,l,s])=>`<button class="opt" data-v="${v}" aria-pressed="${q.multi?cur.includes(v):cur===v}"><b>${esc(l)}</b>${s?`<span>${esc(s)}</span>`:''}</button>`).join('')}</div>
+  <div class="qfoot"><button class="btn ghost sm" id="qBack"${st.qi?'':' hidden'}>Back</button><span></span>${q.multi?`<button class="btn" id="qNext">${st.draft.issues.length?'Next':'None of these, next'}</button>`:`<button class="btn ghost sm" id="qNext">Keep "${esc((q.o.find(o=>o[0]===cur)||q.o[0])[1])}"</button>`}</div>`;}
+
+function prodName(id){return `<b>${esc(P[id].full)}</b>`}
+function short(id){const p=P[id];return BR[p.b][0].replace(' Paris','')+' '+p.n.replace(/^(Nourishing \+ |Pro-V |Scalp \+ Hair Therapy )/,'').split(' ').slice(0,4).join(' ')}
+function renderRoutine(){const A=st.A;$('rEmpty').hidden=!!A;if(!A){$('rOut').innerHTML='';return}
+  const R=build(A),bud=+A.budget,S=R.S,BAR=n=>`<div class="bar">${n}<i aria-hidden="true"><b></b><b></b></i></div>`;
+  const lvl={min:'No-frills',core:'Middle-ground',full:'Full 12-step'}[A.level];
+  let h=`<div class="sum"><div><h2>${lvl} routine, <span class="mark">${R.rows.length} products</span></h2>
+  <p class="lead">About <b>$${R.total}</b> for the kit${bud?` (budget $${bud})`:''}. Wash days: <b>${R.washNames.join(', ')}</b>.</p></div>
+  <div class="ctrl"><label class="lab" for="startDay">Day 1 is</label><select id="startDay">${DAYS.map((d,i)=>`<option value="${i}"${i===+A.start?' selected':''}>${d}</option>`).join('')}</select><a class="btn ghost sm" href="#quiz" id="editA">Edit answers</a></div></div>`;
+  if(bud&&R.total>bud)h+=`<p class="callout">The three must-haves alone come to about $${R.total}, a little over your budget.</p>`;
+  // calendar to screenshot
+  const foot=[S.serum?`${shot(S.serum,'xs')}<span>Scalp serum every night</span>`:'',S.k18?`${shot(S.k18,'xs')}<span>K18 swaps in every 3rd week on the pink day</span>`:'',...R.asNeeded.map(x=>`${shot(x.id,'xs')}<span>${esc(short(x.id))}, only as needed</span>`)].filter(Boolean);
+  h+=`<div class="win">${BAR('my_wash_week.cal')}<div class="pad calpad"><div class="calhead"><div><span class="hand">my wash week</span><h3>${lvl} routine, ${R.rows.length} products</h3></div><span class="snap">screenshot me</span></div>
+  <div class="cal" style="--cols:${R.week.map(d=>d.wash?'minmax(0,1fr)':'minmax(0,.3fr)').join(' ')}">${R.week.map(d=>{
+    if(!d.wash)return `<div class="cd off"><b>${D3[d.dow]}</b><em>off</em></div>`;
+    let where='',n=0;const items=d.steps.map(s=>{let w='';if(s.where!==where){if(where)w=`<li class="div">${s.where==='In the shower'?'shower':'after'}</li>`;where=s.where}
+      if(s.text)return w;n++;return w+`<li>${shot(s.id,'xs')}<span><b>${n}. ${esc(short(s.id))}</b>${s.tm?`<small>${s.tm}</small>`:''}</span></li>`}).join('');
+    return `<div class="cd ${d.type==='B'?'bond':'wash'}"><b>${D3[d.dow]}</b><em>${d.type==='B'?'wash + repair':'wash'}</em><ul>${items}</ul></div>`}).join('')}</div>
+  ${foot.length?`<div class="calfoot">${foot.map(f=>`<div>${f}</div>`).join('')}</div>`:''}</div></div>`;
+  // step by step
+  h+=`<div class="win gap">${BAR('step_by_step.txt')}<div class="pad"><h3>Each wash day, step by step</h3><div class="days">${R.week.map(d=>{
+    if(!d.wash)return `<div class="day off"><div class="tag"><span>DAY ${d.d}</span><b>${DAYS[d.dow]}</b></div><div class="body">${S.serum?'Off day. Scalp serum at night.':'Off day. Nothing to do.'}</div></div>`;
+    let where='',body='<ol>'+d.steps.map((s,k)=>{let w='';if(s.where!==where){where=s.where;w=`</ol><p class="where">${where}</p><ol start="${k+1}">`}
+      return `${w}<li>${s.text?`${k+1}. ${esc(s.text)}`:`<div class="stp">${shot(s.id,'sm')}<div><b>${k+1}. ${esc(P[s.id].full)}</b><br>${esc(s.how)}</div></div>`}</li>`}).join('')+'</ol>';body=body.replace(/^<ol><\/ol>/,'');
+    if(d.note)body+=`<p class="callout">${esc(d.note)}</p>`;
+    return `<div class="day ${d.type==='B'?'bond':'wash'}"><div class="tag"><span>DAY ${d.d}</span><b>${DAYS[d.dow]}</b><em>${{A:'Pre-treat + wash',B:'Wash + bond repair',C:'Wash day'}[d.type]}</em></div><div class="body">${body}</div></div>`}).join('')}</div>
+  ${R.asNeeded.length?`<h3 style="margin-top:20px">Only when you need it</h3><div class="need">${R.asNeeded.map(x=>`<div>${shot(x.id,'sm')}<p><b>${esc(P[x.id].full)}</b><br>${esc(x.how)}</p></div>`).join('')}</div>`:''}</div></div>`;
+  // shopping list
+  h+=`<div class="win gap">${BAR('shopping_list.txt')}<div class="pad"><h3>What to buy</h3>
+  ${R.rows.map((r,i)=>`<div class="prod">${shot(r.id,'lg')}<div><div class="role"><span class="n">${String(i+1).padStart(2,'0')}</span> ${r.roles.map(x=>ROLE[x.slot]).join(' + ')}</div>
+    <h3>${esc(P[r.id].full)} <span class="price">$${P[r.id].p} est.</span></h3>
+    ${r.roles.map(x=>`<p>${esc(x.why)}<br><b>When:</b> ${esc(x.cad)}</p>`).join('')}${links(r.id)}
+    ${r.alts.length?`<details><summary>Other options Abbey lists for this step (${r.alts.length})</summary>${r.alts.map(a=>`<div class="alt-row">${shot(a,'sm')}<div>${esc(P[a].full)} · $${P[a].p} est.${links(a)}</div></div>`).join('')}</details>`:''}</div></div>`).join('')}
+  <p style="margin:16px 0 0"><button class="btn alt sm" id="copyBtn">Copy my routine as text, links included</button> <span id="copyMsg" class="small muted" role="status"></span></p><textarea id="copyOut" hidden readonly aria-label="Routine as plain text"></textarea></div></div>`;
+  if(R.cut.length||R.notes.length){h+=`<div class="win gap">${BAR('read_me.txt')}<div class="pad">`;
+    if(R.cut.length)h+=`<h3>Left out ${A.level==='min'&&!R.cut.some(c=>!c.level)?'to keep it no-frills':'to fit your budget or level'}</h3><div class="need">${R.cut.map(c=>`<div>${shot(c.pick,'sm')}<p><b>${ROLE[c.slot==='serum_hi'?'serum':c.slot].split(' · ')[1]}:</b> ${esc(P[c.pick].full)} ($${P[c.pick].p} est.)</p>${links(c.pick)}</div>`).join('')}</div>`;
+    if(R.notes.length)h+=`<h3 style="margin-top:${R.cut.length?16:0}px">Notes on your routine</h3><ul>${R.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`;
+    h+='</div></div>';}
+  $('rOut').innerHTML=h;$('rOut')._R=R;
+  $('startDay').onchange=e=>{st.A.start=+e.target.value;save();renderRoutine();};
+}
+function routineText(R){let t=`MY HAIR ROUTINE (built from Abbey Yung's updated method)\nEstimated kit: about $${R.total}\nWash days: ${R.washNames.join(', ')}\n\nSHOPPING LIST\n`;
+  R.rows.forEach((r,i)=>{t+=`${i+1}. ${P[r.id].full} (about $${P[r.id].p})\n`;r.roles.forEach(x=>t+=`   ${ROLE[x.slot].split(' · ')[1]}: ${x.cad}\n`)});
+  t+='\nWEEK\n';R.week.forEach(d=>{t+=`\nDay ${d.d}, ${DAYS[d.dow]}: ${d.wash?'WASH DAY':'off day'+(R.S.serum?' (scalp serum at night)':'')}\n`;if(d.wash)d.steps.forEach((s,i)=>t+=`  ${i+1}. ${s.text||P[s.id].full+'. '+s.how}\n`);if(d.note)t+=`  Note: ${d.note}\n`});
+  if(R.asNeeded.length){t+='\nONLY WHEN YOU NEED IT\n';R.asNeeded.forEach(x=>t+=`- ${P[x.id].full}. ${x.how}\n`)}
+  t+='\nWHERE TO BUY\n';[...new Set([...R.rows.map(r=>r.id),...R.cut.map(c=>c.pick)])].forEach(id=>{t+=`\n${P[id].full}\n`;linkList(id).forEach(([c,l,u])=>t+=`  ${l}: ${u}\n`)});
+  return t;}
+function copyRoutine(){const t=routineText($('rOut')._R),box=$('copyOut'),msg=$('copyMsg');
+  const fb=()=>{box.hidden=false;box.value=t;box.select();msg.textContent='Copying is blocked here. Select the text below and copy it.'};
+  try{navigator.clipboard.writeText(t).then(()=>msg.textContent='Copied.',fb)}catch(e){fb()}}
+
+const SL=['Her 3-wash week',...STEPS.map(s=>s.t)];
+function renderSteps(){const i=Math.min(SL.length-1,Math.max(0,st.si|0));st.si=i;
+  $('sList').innerHTML=SL.map((t,k)=>`<button class="li" data-s="${k}" aria-pressed="${k===i}"><span>${k?String(k).padStart(2,'0'):'wk'}</span>${esc(t)}</button>`).join('');
+  let h;
+  if(!i){const cell={0:['Wash 1','Epres for 10 min, coconut oil for 20 min, then shower. No bond repair after shampoo.'],2:['Wash 2','No pre-shampoo treatments. Shampoo, bond repair treatment, conditioner.'],4:['Wash 3','Same as Sunday.']};
+    h=`<span class="hand">how Abbey spaces it out</span><h3>Her own week has 3 wash days</h3>
+    <div class="tbl"><table class="cal-t"><thead><tr>${D3.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody><tr>${D3.map((d,k)=>cell[k]?`<td class="${k===2?'bond':'wash'}"><b>${cell[k][0]}</b>${cell[k][1]}</td>`:'<td class="off">off</td>').join('')}</tr></tbody></table></div>
+    <p><b>Her shampoo approach.</b> Deep clean at least once a week (she usually does every wash). Use a scalp health shampoo as often as possible. Reach for the other shampoos as needed.</p>
+    <p>Three steps are required: a shampoo that cleans well (step 3), one conditioning product (step 6), and a leave-in with heat protection (step 9). The other nine depend on what your hair needs.</p>`;}
+  else{const s=STEPS[i-1];h=`<div class="shead"><span class="big">${String(s.n).padStart(2,'0')}</span><div><span class="stamp ${s.req?'req':'dash'}">${s.req?'Required':'Optional'}</span><h3>${esc(s.t)}</h3></div></div>
+    <p>${esc(s.what)}</p><p class="cad"><b>How often.</b> ${esc(s.cad)}</p>
+    ${s.g.map(g=>`<h4 class="grp">${esc(g[0])}</h4><ul class="pl">${g[1].map(id=>`<li>${shot(id,'sm')}<div><span>${esc(P[id].full)} <span class="muted">$${P[id].p} est.</span></span>${links(id)}</div></li>`).join('')}</ul>`).join('')}`;}
+  $('sSlide').innerHTML=h;$('sCount').textContent=`Slide ${i+1} of ${SL.length}`;$('sTitle').textContent=i?`step_${String(i).padStart(2,'0')}_of_12`:'her_week';
+  $('sPrev').disabled=!i;$('sNext').disabled=i===SL.length-1;}
+const VIEWS=['start','quiz','routine','steps','about'];
+document.addEventListener('keydown',e=>{if($('v-steps').hidden||/SELECT|INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){st.si=(st.si|0)+(e.key==='ArrowRight'?1:-1);renderSteps();}});
+function show(v){VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));}
+function route(){const v=location.hash.slice(1);show(VIEWS.includes(v)?v:'start');if(v==='quiz')renderQuiz();}
+function start(d){if(d&&d.draft){st={...st,...d}}
+  if(AMAZON_TAG)$('aff').textContent='Amazon links on this page are affiliate links. As an Amazon Associate, the maker of this page earns from qualifying purchases.';
+  initStart();renderSteps();renderRoutine();route();addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+  window.claude?.hot?.snapshot?.(()=>({A:st.A,draft:st.draft,qi:st.qi,qb:st.qb,qi2:st.qi2,si:st.si}));}
+if(typeof module!=='undefined')module.exports={build,quickAnswers,DEF,P,routineText};
+else window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>

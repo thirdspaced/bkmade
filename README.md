@@ -8,6 +8,7 @@
 - `index.html`         the site itself (layout, colors, robot replies)
 - `brooklyn-bound/`     the subway car page, at bkmade.nyc/brooklyn-bound. Ads are the `ADS` list in its script.
 - `wish-book/`          The Big Wish Book, the flip-through toy catalog, at bkmade.nyc/wish-book. The toy list is `SECTIONS` at the top of its script. Cover photos are `wish-book/img/fam1.jpg` to `fam6.jpg`. Toy photos are the makers' own product shots in `wish-book/img/toys/` (one JPEG per slot, listed in `PHOTOS` in the script). If `wish-book/photos.json` exists, its live Amazon photos and product links take over; the "Wish Book toy photos" action rebuilds it twice a day using `wish-book/asins.json` (one line per toy slot) once the Amazon secrets are set.
+- `hair-routine-builder/` the hair routine quiz, at bkmade.nyc/hair-routine-builder. Linked from the top menu only, not in the diary. Products and prices are the list near the top of its script, product photos are in `hair-routine-builder/img/`, and `AMAZON_TAG` in the script is where an Amazon Associates tag goes.
 - `escape/index.html`  Escape, the fire escape window, at bkmade.nyc/escape. The list of things the pigeon brings back and her timing are at the top of its script.
 
 ## Add a diary entry (no graphics needed)
