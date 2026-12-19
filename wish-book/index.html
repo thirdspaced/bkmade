@@ -281,12 +281,13 @@ td.was{color:var(--sale);white-space:nowrap}
 (function(){
 "use strict";
 var PW=600, PH=780, RES=1.5, FLIP=1000;
-/* ---------- catalog data: prices spotted Nov 26, 2026 ---------- */
+/* ---------- catalog data: toy prices spotted Nov 26, 2026; TikTok, teen, grown-up and clothes pages spotted Dec 18, 2026 ---------- */
 // PHOTOS maps a photo slot to an image file published beside this page, e.g. {n101:"img/toys/n101.jpg"}.
-// Each one is the toy maker's own product photo, saved from that brand's website. Slots left out keep the numbered box.
+// Each one is a product photo saved from the maker's website or the store that sells it. Slots left out keep the numbered box.
 // Photos with a white background sit on the panel color like a catalog cutout.
 var PHOTOS={};
-"c1 c5 n101 n102 n103 n104 n105 n106 n107 n108 n109 n110 n112 n114 n115 n116 n117 n119 n120 n121 n122 n123 n124 n126 n128 n129 n130 n131 n132 n133 n134 n135 n136 n137 n138 n139 n141 n143 n145 n146 n147 n148 n149".split(" ").forEach(function(k){PHOTOS[k]="img/toys/"+k+".jpg"});
+("c1 c5 n101 n102 n103 n104 n105 n106 n107 n108 n109 n110 n111 n112 n113 n114 n115 n116 n117 n118 n119 n120 n121 n122 n123 n124 n125 n126 n127 n128 n129 n130 n131 n132 n133 n134 n135 n136 n137 n138 n139 n140 n141 n143 n144 n145 n146 n147 n148 n149"+
+ " n150 n151 n152 n153 n154 n155 n156 n157 n158 n159 n160 n161 n162 n163 n164 n165 n166 n167 n168 n169 n170 n171 n172 n173 n174 n175 n176 n177 n178 n179 n180 n181 n182").split(" ").forEach(function(k){PHOTOS[k]="img/toys/"+k+".jpg"});
 var SECTIONS=[
 {id:"big",title:"The Big Ones",blurb:"The toys everybody is asking for this year. If it giggles, hatches, sings or lights up, it is on these two pages.",items:[
  {n:"Tickle Me Elmo Giggle Max",nw:1,p:29.99,was:39.99,at:"Amazon, Target",age:"18 mo. and up",d:"Big plush Elmo cracks up when you tickle him. Elmo turns 30 this year."},
@@ -346,6 +347,48 @@ var SECTIONS=[
  {n:"KPop Demon Hunters Furblets",p:15,pl:"about 15.00",at:"Amazon",d:"Mini Furbys dressed as demon hunters."},
  {n:"LEGO Ideas Vending Machine Puzzle",p:9.49,was:12.99,at:"Amazon",d:"A little puzzle you build from bricks."},
  {n:"Peekimo Interactive Pet",p:24.99,at:"Amazon",age:"5 and up",d:"A tiny pet you wear on your bag."}
+]},
+// The pages below were spotted Dec 18, 2026. url is the maker's own product page; the order form adds it as a store button.
+{id:"tiktok",title:"Viral on TikTok",spotted:"Dec. 18, 2026",blurb:"The stuff your feed would not stop showing you. Blankets, cups, glowy things and one very tiny camera.",items:[
+ {n:"Lola Blanket",p:125,pl:"125.00 to 425.00",at:"Lola Blankets",url:"https://lolablankets.com/products/forrest-fawn",d:"The fluffy faux fur blanket from every cozy video. Baby size up to XL. Forest Fawn shown."},
+ {n:"Stanley Quencher H2.0 14 oz",p:12.5,was:25,at:"Stanley",url:"https://www.stanley1913.com/products/quencher-h2-o-flowstate-tumbler-14-oz-handle",d:"For the kids, who yearn for the cups. The little Quencher, with a handle and a straw."},
+ {n:"Shark DePuffi",nw:1,p:149.99,was:199.99,at:"SharkNinja",url:"https://www.sharkninja.com/shark-depuffi-in-teal/FH220TL.html",d:"A gua sha-shaped tool that turns hot or cold for puffy morning eyes."},
+ {n:"medicube Collagen Night Wrapping Mask",p:24,at:"medicube",url:"https://medicube.us/products/collagen-night-wrapping-mask",d:"Put it on at night, peel it off in the morning. A TikTok Shop favorite."},
+ {n:"rhode Highlight Milk",p:28,at:"rhode",url:"https://www.rhodeskin.com/products/highlight-milk-01",d:"A milky liquid highlighter for a soft, pearly glow."},
+ {n:"EADEM Le Chouchou",p:24,at:"EADEM",url:"https://eadem.co/products/le-chouchou",d:"A cushiony peptide lip balm in shades named like desserts. Boba Bounce, anyone?"},
+ {n:"Glossier Balm Dotcom Keychain",p:18,at:"Glossier",url:"https://www.glossier.com/products/balm-dotcom-keychain",d:"A carabiner that holds your Balm Dotcom on your bag. Limited edition. Balm not included."},
+ {n:"Camp Snap 8 Micro Camcorder",nw:1,p:39.99,at:"Camp Snap",url:"https://campsnapphoto.com/products/cs-8-micro",d:"A real video camera the size of a charm. Blind box, so the color is a surprise."},
+ {n:"Sol de Janeiro Cheirosa 62 Mist",p:26,pl:"26.00 and up",at:"Sol de Janeiro",url:"https://soldejaneiro.com/products/cheirosa-62-hair-body-fragrance-mist",d:"Pistachio and salted caramel in a perfume mist. Smells like vacation with dessert."}
+]},
+{id:"teens",title:"For Teens",spotted:"Dec. 18, 2026",blurb:"For the teenager who says they want nothing. They want a blanket and a giant cup.",items:[
+ {n:"Comfrt Dreamer Blanket",p:49,pl:"49.00 and up",at:"Comfrt",url:"https://comfrt.com/products/the-dreamer-blanket",d:"The plush blanket that blew up on TikTok Shop. Five sizes, from a kids throw up to the Mega Dreamer."},
+ {n:"Stanley ProTour Flip Straw 40 oz",p:30,was:50,at:"Stanley",url:"https://www.stanley1913.com/products/the-quencher%C2%AE-protour-flip-straw-tumbler-40-oz",d:"The big cup, with a flip straw and a handle. Soft Pink Night Sky shown."},
+ {n:"Owala FreeSip 24 oz",p:29.99,at:"Owala",url:"https://owalalife.com/products/freesip",d:"Sip through the straw or tip it back and chug. Locks shut for the backpack."},
+ {n:"Polaroid Now Gen 3",p:129.99,at:"Polaroid",d:"Point, shoot, then watch the picture show up. Film sold separately."},
+ {n:"AirPods 4 with Noise Cancellation",p:179,at:"Apple",url:"https://www.apple.com/shop/buy-airpods/airpods-4",d:"Tunes out little brothers. Mostly."},
+ {n:"BaubleBar Fine Line Custom Phone Case",p:75,at:"BaubleBar",url:"https://www.baublebar.com/products/fine-line-custom-iphone-case-blush-hotpink",d:"Raised letters spell a name or phrase, up to 12 characters. For iPhone."},
+ {n:"lululemon Everywhere Belt Bag",p:38,at:"lululemon",url:"https://shop.lululemon.com/p/everywhere-belt-bag/p2c308toaw",d:"The little crossbody that holds a phone, keys and a lip balm."},
+ {n:"Summer Fridays Lip Butter Balm",p:24,at:"Summer Fridays",url:"https://summerfridays.com/products/lip-butter-balm",d:"A buttery lip balm in a squeeze tube. Vanilla is the classic."}
+]},
+{id:"grownups",title:"For Grown-Ups",spotted:"Dec. 18, 2026",blurb:"Yes, grown-ups get a page too. Cozy things, gadgets and a cup of their own.",items:[
+ {n:"Barefoot Dreams CozyChic Throw",p:158,at:"Barefoot Dreams",url:"https://www.barefootdreams.com/products/copy-of-cozychic-throw-all-colors",d:"The ultra-soft throw that moves onto the couch and never leaves."},
+ {n:"Stanley Quencher H2.0 40 oz, Holiday",p:50,at:"Target",url:"https://www.target.com/p/-/A-1010602609",d:"The original big Quencher in a holiday color. Plum Winter Radiance shown."},
+ {n:"Oura Ring 5",nw:1,p:399,pl:"399.00 and up",at:"Oura, Best Buy",d:"A smart ring that tracks sleep and activity. The app needs an Oura membership."},
+ {n:"Ember Mug 2",p:89.99,was:129.95,at:"Ember",url:"https://ember.com/products/ember-mug-2",d:"A heated mug that holds coffee at the temperature you pick."},
+ {n:"Ninja SLUSHi",p:229.99,was:299.99,at:"Ninja",url:"https://www.sharkninja.com/ninja-slushi-professional-frozen-drink-maker/FS301.html",d:"Turns drinks into slushies right on the counter."},
+ {n:"WalkingPad C2",p:399,was:599,at:"WalkingPad",url:"https://www.walkingpad.com/products/walkingpad-c2-foldable-walking-machine",d:"A folding walking treadmill that tucks under a desk or the couch."},
+ {n:"Theragun Mini",p:219.99,at:"Therabody",url:"https://www.therabody.com/products/theragun-mini-gen-3-black",d:"A pocket-size massage gun for sore necks and shoulders."},
+ {n:"TRUFF Culinary Gift Set",p:49.99,at:"TRUFF",url:"https://truff.com/products/culinary-gift-set",d:"White truffle hot sauce, white truffle oil and the new Smoky Pineapple Hot Sauce."}
+]},
+{id:"clothes",title:"Clothes for Everybody",spotted:"Dec. 18, 2026",blurb:"Boots, hoodies and matching pajamas, for little feet and grown-up ones.",items:[
+ {n:"Little Sleepies Pixar Christmas Village Pajamas",p:42,at:"Little Sleepies",url:"https://littlesleepies.com/products/disney-pixar-christmas-village-two-piece-pajama-set",d:"Soft bamboo two-piece pajamas full of Pixar friends. Cut extra long so they fit longer."},
+ {n:"UGG Classic Ultra Tall",p:295,at:"UGG",url:"https://www.ugg.com/women-boots/classic-ultra-tall/1182132.html",d:"The tall sheepskin boot that came all the way back."},
+ {n:"UGG Kids' Tazz",p:69.99,pl:"69.99 to 100.00",at:"UGG",url:"https://www.ugg.com/kids-big-kids-slippers/tazz/1143776K.html",d:"A platform slipper with a braided collar, in kid sizes."},
+ {n:"Crocs Kids' Classic Clog",p:29.99,pl:"29.99 to 39.99",at:"Crocs",url:"https://www.crocs.com/p/kids-classic-clog/206991.html",d:"Squishy, washable and full of holes for Jibbitz charms."},
+ {n:"Elwood Oversized Core Quarter Zip",p:85,at:"Elwood",url:"https://elwoodclothing.com/products/oversized-core-quarter-zip",d:"A roomy French terry quarter zip with a vintage wash."},
+ {n:"lululemon Scuba Oversized Half-Zip Hoodie",p:128,at:"lululemon",url:"https://shop.lululemon.com/p/womens-outerwear/Scuba-Oversized-12-Zip-Hoodie/_/prod9960807",d:"A slouchy half-zip hoodie that keeps showing up on teen wish lists."},
+ {n:"Hollister Icon Henley",p:24.95,at:"Hollister",url:"https://www.hollisterco.com/shop/us/p/icon-henley-63586319",d:"A soft long-sleeve henley that goes with everything."},
+ {n:"Comfrt Signature Hoodie",p:39,at:"Comfrt",url:"https://comfrt.com/products/signature-fit-unisex-hoodie",d:"A heavyweight fleece hoodie. Comfrt says it has sold more than 20 million."}
 ]}
 ];
 var SALES=[["Amazon","up to 50% off"],["Target","up to 50% off"],["Walmart","up to $30 off"],["LEGO","up to 40% off"],["Best Buy","up to 40% off"],["Disney Store","up to 50% off"]];
@@ -441,12 +484,12 @@ function buildIntro(f){
   var a=el("div"); a.style.background="var(--teal)";
   a.innerHTML='<h2>How to use your Wish Book</h2><ol class="steps"><li><i>01</i><p><b>Pick a crayon</b> from the crayon box. Markers and stamps work too.</p></li><li><i>02</i><p><b>Draw right on the pages.</b> Circle a toy, check it, star it or scribble on it. Any mark on a toy puts it on your list.</p></li><li><i>03</i><p><b>Turn to the order form</b> at the back and hand the book to a grown-up.</p></li></ol><p>Changed your mind? Rub it out with the eraser. Turn pages with the folded corners.</p>';
   var b=el("div"); b.style.background="var(--peri)"; b.innerHTML='<h3>In this book</h3>';
-  var toc=el("ul","toc"); [["The Big Ones","3"],["Maze: Reindeer Run","5"],["Build + Invent","6"],["Word search","8"],["Make + Play","9"],["Little Kids","10"],["Color it in","11"],["Stocking Stuffers","12"],["Order form","13"]].forEach(function(r){var li=el("li"); li.appendChild(el("span",null,r[0])); li.appendChild(el("i")); li.appendChild(el("span",null,r[1])); toc.appendChild(li)});
+  var toc=el("ul","toc"); [["The Big Ones","3"],["Maze: Reindeer Run","5"],["Build + Invent","6"],["Word search","8"],["Make + Play","9"],["Little Kids","10"],["Color it in","11"],["Stocking Stuffers","12"],["Viral on TikTok","13"],["For Teens","14"],["For Grown-Ups","15"],["Clothes for Everybody","16"],["Order form","17"]].forEach(function(r){var li=el("li"); li.appendChild(el("span",null,r[0])); li.appendChild(el("i")); li.appendChild(el("span",null,r[1])); toc.appendChild(li)});
   b.appendChild(toc);
   var c=el("div","belongs"); c.innerHTML='<h3>This book belongs to (write your name with a crayon)</h3><div class="line"></div>';
   var d=el("div","coupon"); d.innerHTML='<h3>Sale bulletin, Thanksgiving week</h3>';
   var ul=el("ul"); SALES.forEach(function(s){var li=el("li"); li.appendChild(el("span",null,s[0])); li.appendChild(el("span",null,s[1])); ul.appendChild(li)}); d.appendChild(ul);
-  var e=el("div"); e.style.background="var(--slate)"; e.innerHTML='<h3>For grown-ups</h3><p>Sale items wear a pink SALE flag and list the regular price. Prices were spotted November 26, 2026 and move fast this week.</p><p>The order form has a button for each store. It opens a search for that toy.</p>';
+  var e=el("div"); e.style.background="var(--slate)"; e.innerHTML='<h3>For grown-ups</h3><p>Sale items wear a pink SALE flag and list the regular price. Toy prices were spotted November 26, 2026. The TikTok, teen, grown-up and clothes pages were spotted December 18, 2026. Prices move fast this time of year.</p><p>The order form has a button for each store. It opens a search for that toy.</p>';
   w.appendChild(a); w.appendChild(b); w.appendChild(c); w.appendChild(d); w.appendChild(e);
   pg.appendChild(w); f.appendChild(pg);
 }
@@ -463,7 +506,7 @@ function catalogPage(sec,items,tpl,first,fig0){
     var pg=el("div","pg"), g=el("div","grid");
     items.forEach(function(it,i){
       var t=T[tpl][i], cw=t[1]-t[0], rh=t[3]-t[2];
-      itemNo++; it.no=itemNo; it.id="n"+itemNo; it.page=pno+1; ITEMS[it.id]=it;
+      itemNo++; it.no=itemNo; it.id="n"+itemNo; it.page=pno+1; ITEMS[it.id]=it; if(it.url&&!it.shop) it.shop=it.at.split(",")[0]; // kept even if Amazon prices replace it.at later
       var p=el("section","panel"+(cw>=4?" wide":"")+(cw>=4&&rh>=5?" hero":"")); p.dataset.id=it.id;
       p.style.gridColumn=t[0]+"/"+t[1]; p.style.gridRow=t[2]+"/"+t[3]; p.style.setProperty("--bg",BGS[(i+pno)%BGS.length]); p.style.setProperty("--i",i);
       var head=null; if(first&&i===0){head=el("h2","sect",sec.title); head.appendChild(el("small",null,sec.blurb)); if(!(cw>=4&&rh<5)){p.appendChild(head); head=null}}
@@ -479,7 +522,7 @@ function catalogPage(sec,items,tpl,first,fig0){
       p.appendChild(c); g.appendChild(p);
     });
     pg.appendChild(g); f.appendChild(pg);
-    f.appendChild(el("div","foot","Prices spotted Nov. 26, 2026 and can change. Photo numbers match the little black tags."));
+    f.appendChild(el("div","foot","Prices spotted "+(sec.spotted||"Nov. 26, 2026")+" and can change. Photo numbers match the little black tags."));
     f.appendChild(el("div","folio","toys "+(pno+1)));
   };
 }
@@ -545,17 +588,17 @@ function buildOrder(f,pno){
    '<div class="tablewrap"><table><colgroup><col style="width:9%"><col style="width:19%"><col><col style="width:13%"><col style="width:19%"></colgroup><thead><tr><th>Pg.</th><th>Item no.</th><th>Description</th><th>Reg.</th><th>Price</th></tr></thead><tbody id="rows"></tbody></table></div>'+
    '<div class="find" id="find"><span id="findTxt">Nothing marked yet. Flip back and circle the toys you love. They show up here.</span></div>'+
    '<div class="sum"><span id="sumTxt">Merchandise total</span><output id="total">$0</output><button type="button" class="obtn" id="copyBtn">Send to Grownups</button></div>'+
-   '<p class="fine" id="copied" role="status">Tap a line to shop for that toy, or tap Send to Grownups for a list you can email or text. Prices spotted Nov. 26, 2026.</p>';
+   '<p class="fine" id="copied" role="status">Tap a line to shop for that toy, or tap Send to Grownups for a list you can email or text. Prices spotted Nov. 26 and Dec. 18, 2026.</p>';
   f.appendChild(o);
 }
 function buildBack(f){
   var b=el("div","backc");
   b.innerHTML='<div class="key"></div><h2>Wish books are for circling.</h2>'+
-   '<p>For grown-ups: every price and sale in this book was spotted on November 26, 2026. They change fast this week, so check the store before you buy. Store buttons on the order form open a search for that toy at Amazon, Target or Walmart. Toy photos come from each toy maker\'s own website.</p>'+
+   '<p>For grown-ups: toy prices were spotted on November 26, 2026, and the TikTok, teen, grown-up and clothes pages on December 18, 2026. They change fast, so check the store before you buy. Store buttons on the order form open a search at Amazon, Target or Walmart, plus the maker\'s own shop when there is one. Photos come from each maker\'s website or the store that sells it.</p>'+
    '<p>Crayon marks are saved on this iPad only.</p><button type="button" id="resetBtn">Erase every page and start over</button>';
   f.appendChild(b);
 }
-// page order: cover, intro, big A, big B, maze, build A, build B, words, make, little, color, stuffers, order, back
+// page order: cover, intro, big A, big B, maze, build A, build B, words, make, little, color, stuffers, tiktok, teens, grown-ups, clothes, order, back
 addPage(buildCover,{nodraw:1});
 addPage(buildIntro);
 addPage(catalogPage(SECTIONS[0],SECTIONS[0].items.slice(0,6),"a6",true,0));
@@ -568,9 +611,13 @@ addPage(catalogPage(SECTIONS[2],SECTIONS[2].items,"a8",true,0));
 addPage(catalogPage(SECTIONS[3],SECTIONS[3].items,"b8",true,0));
 addPage(buildColor);
 addPage(catalogPage(SECTIONS[4],SECTIONS[4].items,"a9",true,0));
+addPage(catalogPage(SECTIONS[5],SECTIONS[5].items,"a9",true,0));
+addPage(catalogPage(SECTIONS[6],SECTIONS[6].items,"b8",true,0));
+addPage(catalogPage(SECTIONS[7],SECTIONS[7].items,"a8",true,0));
+addPage(catalogPage(SECTIONS[8],SECTIONS[8].items,"b8",true,0));
 addPage(buildOrder,{nodraw:1});
 addPage(buildBack,{nodraw:1});
-var ORDER_PAGE=12, LAST=PAGES.length-1, N=PAGES.length/2;
+var ORDER_PAGE=16, LAST=PAGES.length-1, N=PAGES.length/2;
 
 /* ---------- build the book ---------- */
 var book=$("book"), stage=$("stage"), leaves=[], FACES=[], CV=[], CTX=[];
@@ -743,7 +790,9 @@ function marked(){var ids=[]; for(var p in MARKS) for(var id in MARKS[p]) if(ITE
 
 /* ---------- order form ---------- */
 var selId=null;
-function shopLinks(name,link){var q=encodeURIComponent(name); return [["Amazon",link||"https://www.amazon.com/s?k="+q],["Target","https://www.target.com/s?searchTerm="+q],["Walmart","https://www.walmart.com/search?q="+q]]}
+function shopLinks(it){var q=encodeURIComponent(it.n), L=[["Amazon",it.link||"https://www.amazon.com/s?k="+q],["Target","https://www.target.com/s?searchTerm="+q],["Walmart","https://www.walmart.com/search?q="+q]];
+  if(it.url){var own=it.shop, hit=L.filter(function(l){return l[0]===own})[0]; if(hit) hit[1]=it.url; else L.unshift([own,it.url])} // the maker's own shop page comes first
+  return L}
 function renderOrder(){
   var ids=marked(), tb=$("rows"), total=0; if(!tb) return; tb.textContent="";
   if(ids.indexOf(selId)<0) selId=ids[0]||null;
@@ -754,20 +803,20 @@ function renderOrder(){
     tb.appendChild(tr)});
   for(var i=ids.length;i<15;i++){var tr=el("tr"); for(var j=0;j<5;j++) tr.appendChild(el("td")); tr.style.cursor="default"; tb.appendChild(tr)}
   var find=$("find"); find.textContent="";
-  if(selId){var it=ITEMS[selId]; find.appendChild(el("span",null,"Find "+it.n+" at:")); shopLinks(it.n,it.link).forEach(function(l){var a=el("a",null,l[0]); a.href=l[1]; a.target="_blank"; a.rel="noopener noreferrer"; find.appendChild(a)})}
+  if(selId){var it=ITEMS[selId]; find.appendChild(el("span",null,"Find "+it.n+" at:")); shopLinks(it).forEach(function(l){var a=el("a",null,l[0]); a.href=l[1]; a.target="_blank"; a.rel="noopener noreferrer"; find.appendChild(a)})}
   else find.appendChild(el("span",null,"Nothing marked yet. Flip back and circle the toys you love. They show up here."));
   $("sumTxt").textContent=ids.length+(ids.length===1?" wish. ":" wishes. ")+"Total, about";
   $("total").textContent="$"+Math.round(total);
   $("copyBtn").style.visibility=ids.length?"visible":"hidden";
 }
 function priceText(it){return it.pl?it.pl.replace(/(\d)/,"$$$1"):"$"+cents(it.p)}
-var LIST_NOTE="Prices spotted Nov. 26, 2026. Check the store before you buy.";
+var LIST_NOTE="Prices spotted Nov. 26 and Dec. 18, 2026. Check the store before you buy.";
 function listText(){ // the block a grown-up pastes into an email or a text
   var ids=marked(), total=0, L=[(S.name?S.name+"'s":"My")+" Wish List","From The Big Wish Book 2026"+(S.dear?", for "+S.dear:"")+".",""];
   ids.forEach(function(id,i){var it=ITEMS[id]; total+=it.p;
     L.push((i+1)+". "+it.n);
     L.push("   "+priceText(it)+(it.was?" (reg. $"+cents(it.was)+")":"")+"  |  item WB "+it.no+", page "+it.page);
-    shopLinks(it.n,it.link).forEach(function(l){L.push("   "+l[0]+": "+l[1])});
+    shopLinks(it).forEach(function(l){L.push("   "+l[0]+": "+l[1])});
     L.push("")});
   L.push(ids.length+(ids.length===1?" wish":" wishes")+", about $"+Math.round(total)+" in all.");
   L.push(LIST_NOTE);
